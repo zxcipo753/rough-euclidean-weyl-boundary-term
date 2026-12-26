@@ -1,0 +1,2573 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[width=158mm,height=242mm,headheight=14pt,headsep=15pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{tikz}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{26,65,100}
+\definecolor{sea}{RGB}{13,92,94}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=sea,urlcolor=ink,
+  bookmarksnumbered=true,pdfdisplaydoctitle=true,
+  pdftitle={The boundary term in the sharp Weyl count on rough Euclidean domains},
+  pdfauthor={Peiwei Wu and Qian Peng}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{example}{Example}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\DOI}[1]{\href{https://doi.org/#1}{\mbox{doi:#1}}}
+\newcommand{\arXiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlist[enumerate]{label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=5pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsc{P. Wu and Q. Peng}}
+\fancyhead[R]{\small\itshape The boundary term in the sharp Weyl count}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\raggedbottom
+\setlength{\emergencystretch}{1.25em}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=5000
+\allowdisplaybreaks[1]
+
+\title{The boundary term in the sharp Weyl count\\
+       on rough Euclidean domains}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author.
+  \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
+\date{December 27, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For every bounded Lipschitz domain $\Omega\subset\R^d$, $d\ge2$,
+the Dirichlet and Neumann eigenfrequency counts have remainder
+$O_\Omega(R^{d-1})$ after the volume term. In a boundary collar
+we recover the signed Weyl coefficient by letting $R$ tend to infinity
+before shrinking the collar. The proof bounds the integrated error
+along each translated chord independently of its length.
+If the boundary slopes admit first-order expansions in quadratic
+mean almost everywhere, each two-term law is equivalent to Fourier
+decay of the distribution of least billiard periods. The Neumann
+correction uses waves emitted from a subset of the wall and estimated
+on the whole patch. On arbitrary bounded Lipschitz domains we compare
+Neumann and Robin counts for fixed integrable coefficients whose
+negative part has relative form bound less than one. Their ordinary
+two-term laws are equivalent. We also obtain the Neumann boundary
+term for every positive Riesz order and the limiting mean eigenvalue
+gap without a dynamical hypothesis.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+In the ordinary Weyl count, how much of the error after the volume
+term can be assigned to points close to the boundary? Even in a single
+Lipschitz chart, estimating the local error by the reciprocal of the
+distance to the wall costs a logarithm. We prove that the entire collar
+contribution has a prescribed coefficient in an iterated limit.
+Consequently any remaining obstruction to the two-term law can be
+detected by frequency windows in the interior.
+
+\subsection{The boundary contribution}
+
+Let $\Omega\subset\R^d$ be a bounded Lipschitz domain, $d\ge2$.
+Let $A$ be the nonnegative Laplacian defined by the form
+$\int_\Omega|\nabla u|^2\,dx$ on $H^1_0(\Omega)$ or $H^1(\Omega)$.
+Write $P=\sqrt A$ and let $\epsilon=-1$ for Dirichlet and
+$\epsilon=+1$ for Neumann. We use the notation
+\[
+ m=d-1,\qquad c_j=\frac{|B^j|}{(2\pi)^j},\qquad
+ \kappa_d=d\,c_d,\qquad \sigma=\mathcal H^m|_{\partial\Omega},
+\]
+where $B^j$ is the Euclidean unit ball. The outward unit normal is
+$\nu$, and $dv$ denotes ordinary surface area on $S^{d-1}$.
+For an orthonormal eigenbasis $Au_j=k_j^2u_j$, $k_j\ge0$, set
+\[
+ e_R(x)=\sum_{k_j\le R}|u_j(x)|^2,\qquad
+ N(R)=\int_\Omega e_R(x)\,dx,\qquad R=\sqrt\lambda.
+\]
+We count multiplicities, including zero frequencies. The asymptotic
+statements for a fixed domain hold also with a strict cutoff. We
+specify the endpoint separately in inequalities at all energies.
+
+\begin{theorem}[Lipschitz boundary]\label{thm:collar}
+For either boundary condition,
+\begin{equation}\label{eq:remainder}
+ N(R)=c_d|\Omega|R^d+O_\Omega(R^m).
+\end{equation}
+Let $D$ be the distance to $\partial\Omega$ in $\Omega$, and let
+$\delta$ be a smooth regularized distance with $\delta\asymp D$ and
+$|\nabla^j\delta|\le C_jD^{1-j}$. Choose a smooth nondecreasing
+$\beta$ equal to zero on $(-\infty,1]$ and one on $[2,\infty)$.
+For $\chi_a=1-\beta(\delta/a)^2$,
+\begin{equation}\label{eq:collar}
+ \lim_{a\downarrow0}\limsup_{R\to\infty}
+ \left|R^{-m}\int_\Omega\chi_a(x)(e_R(x)-c_dR^d)\,dx
+       -\epsilon\,\frac{c_m}{4}\sigma(\partial\Omega)\right|=0 .
+\end{equation}
+\end{theorem}
+
+The order of the limits matters. We need no uniform rate of
+convergence to tangent planes and assert no limit for a fixed collar.
+The proof occupies Sections~\ref{sec:packet}--\ref{sec:layer}.
+
+\subsection{Reflection and two criteria for the second term}
+
+A regular ray travels at unit speed along open segments in $\Omega$,
+reflects transversely and specularly at differentiability points, and
+has only finitely many contacts in each bounded time interval.
+A return requires equality of position and direction. We use
+$dx\,dv$ on interior states and $|\nu\cdot v|\,d\sigma\,dv$ on the
+outgoing boundary section. Section~\ref{sec:rays} constructs this flow
+almost everywhere.
+
+We use two regularity conditions. In the first, take a countable
+Lipschitz graph atlas $z=F(u)$ covering the boundary up to a null
+set. At almost every base point $u_0$ we require a symmetric matrix
+$H_0$ with
+\begin{equation}\label{eq:jet}
+ \left(\frac{1}{|B_s|}\int_{|w|<s}
+   |\nabla F(u_0+w)-\nabla F(u_0)-H_0w|^2\,dw\right)^{1/2}=o(s).
+\end{equation}
+Here and below $B_s$ is an $m$-dimensional ball of radius $s$.
+We call \eqref{eq:jet} a slope expansion in quadratic mean. The weaker
+condition asks for $C^2$ hypersurfaces $S_j$ and
+measurable $\Gamma_j\subset\partial\Omega\cap S_j$ such that
+\begin{equation}\label{eq:pieces}
+ \sigma\Big(\partial\Omega\setminus\bigcup_{j\ge1}\Gamma_j\Big)=0,
+ \qquad T_x\partial\Omega=T_xS_j\quad (x\in\Gamma_j).
+\end{equation}
+The pieces $\Gamma_j$ need contain no open patch. We prove the implication
+\eqref{eq:jet} $\Rightarrow$ \eqref{eq:pieces} in
+Section~\ref{sec:jets}.
+
+\begin{theorem}[Reflection at individual contacts]\label{thm:reflect}
+Suppose the regular periodic states have measure zero.
+Under \eqref{eq:jet} almost everywhere, both counts satisfy
+\begin{equation}\label{eq:law}
+ N(R)=c_d|\Omega|R^d+\epsilon\,\frac{c_m}{4}
+             \sigma(\partial\Omega) R^m+o(R^m).
+\end{equation}
+For Dirichlet data, \eqref{eq:pieces} suffices in place of \eqref{eq:jet}.
+\end{theorem}
+
+For example, \eqref{eq:jet} holds on $C^{1,1}$ and convex walls.
+It also holds for Lipschitz graphs with locally $W^{2,2}$
+heights, even where the nearby normals have large oscillation.
+At a single collision we use the Taylor polynomial of a comparison
+surface. Its height controls the Dirichlet phase on the common
+piece. The Neumann problem also sees the normal on the discarded set.
+
+\begin{theorem}[A boundary integral test]\label{thm:boundary}
+On any bounded Lipschitz domain, for either boundary operator $B$,
+let $K_B$ be the boundary pairing in \eqref{eq:layers}.
+Then \eqref{eq:law} holds if and only if the real scalar test
+\eqref{eq:test} holds with $n=\lfloor d/2\rfloor$.
+In dimensions two and three the test integrates the imaginary part
+of $K_B$ itself.
+\end{theorem}
+
+The test in Section~\ref{sec:resolvent} uses the oriented surface
+measure, the free resolvent at squared frequency $(R+i)^2$ and a
+boundary equation. It is nonlocal. The next criterion describes
+what is required of the rays when \eqref{eq:jet} holds.
+
+On a periodic outgoing state $(P_*,v)$ write $\ell(P_*,v)$ for the
+next flight length and $T(P_*,v)$ for the least positive return time.
+Define the positive measure on $(0,\infty)$
+\[
+ \mathcal P(E)=\int_{\text{regular periodic outgoing states}}
+ \ind_{\{T(P_*,v)\in E\}}\,\ell(P_*,v)\,
+ |\nu(P_*)\cdot v|\,d\sigma(P_*)\,dv .
+\]
+The flight length gives the measure of interior states above the
+section. In particular $\mathcal P$ is finite.
+
+\begin{samepage}
+\begin{theorem}[Primitive lengths]\label{thm:length}
+Assume \eqref{eq:jet} almost everywhere. The following are equivalent.
+\begin{enumerate}
+\item The Dirichlet count satisfies \eqref{eq:law}.
+\item The Neumann count satisfies \eqref{eq:law}.
+\item $\displaystyle\int_{(0,\infty)}e^{iRT}\,d\mathcal P(T)\to0$
+      as $R\to+\infty$.
+\end{enumerate}
+Under \eqref{eq:pieces} alone, \textup{(i)} and \textup{(iii)}
+are still equivalent.
+\end{theorem}
+\end{samepage}
+
+Periodic nullity gives $\mathcal P=0$. The criterion supplies no
+example with nonzero $\mathcal P$ and Fourier decay. The issue in
+Section~\ref{sec:length} is to recover a positive measure from
+repetitions carrying four possible phases.
+
+\subsection{Robin boundary conditions}
+
+Write $\gamma$ for the trace. Let $\rho\in L^1(\partial\Omega,d\sigma)$
+be real and fixed. Assume that $\rho_-=\max\{-\rho,0\}$ satisfies
+\[
+ \int_{\partial\Omega}\rho_-|\gamma u|^2\,d\sigma
+ \le a_0\|\nabla u\|_2^2+C\|u\|_2^2
+ \qquad(u\in H^1(\Omega)),\qquad 0\le a_0<1 .
+\]
+For example, it suffices that $\rho_-\in L^m$ for $m>1$ or
+$\rho_-\in L\log L$ for $m=1$. There is no further restriction on
+$\rho_+=\max\{\rho,0\}$. Let $A_\rho$ be defined by
+\[
+ q_\rho[u]=\|\nabla u\|_2^2+\int_{\partial\Omega}\rho|\gamma u|^2\,d\sigma,
+ \qquad
+ \mathcal D_\rho=\{u\in H^1(\Omega):\sqrt{\rho_+}\,\gamma u\in L^2\}.
+\]
+Count eigenvalues up to $R^2$, including negative ones, by $N_\rho(R)$.
+Thus $N_0=N_N$ is the Neumann count.
+
+\begin{theorem}[Robin comparison]\label{thm:robin}
+On every bounded Lipschitz domain, under the preceding assumptions,
+for each $\eta>0$ we have
+\begin{equation}\label{eq:sandwich}
+ N_N(R-\eta)-o(R^m)\le N_\rho(R)\le N_N(R+\eta)+o(R^m).
+\end{equation}
+In particular \eqref{eq:remainder} holds for $N_\rho$, and the
+two-term law \eqref{eq:law} with $\epsilon=+1$ holds for $N_\rho$
+if and only if it holds for $N_N$. For every $\alpha>0$,
+\begin{equation}\label{eq:riesz}
+ \operatorname{Tr}(\Lambda-A_\rho)_+^\alpha
+ =L_{\alpha,d}|\Omega|\Lambda^{\alpha+d/2}
+  +\tfrac14 L_{\alpha,m}\sigma(\partial\Omega)\Lambda^{\alpha+m/2}
+  +o(\Lambda^{\alpha+m/2}),
+\end{equation}
+where $L_{\alpha,j}=(4\pi)^{-j/2}\Gamma(\alpha+1)/\Gamma(\alpha+1+j/2)$.
+For the eigenvalues in increasing order with multiplicity,
+\[
+ \lim_{J\to\infty}\frac1J\sum_{j=1}^J
+   \big(\lambda_j(A_\rho)-\lambda_j(A_0)\big)
+ =\frac{2}{|\Omega|}\int_{\partial\Omega}\rho\,d\sigma .
+\]
+\end{theorem}
+
+Larson and Frank~\cite[Theorem~1]{LF} prove \eqref{eq:riesz} for
+$\rho\in L^p$, $p>d-1$. Their \href{https://arxiv.org/pdf/2410.22238\#page=2}{discussion
+after Theorem~1} leaves open $p=d-1$ for $d>2$.
+Theorem~\ref{thm:robin} answers this question.
+In dimension two it includes every nonnegative integrable coefficient.
+For the mean gap, see Rudnick, Wigman and Yesha~\cite{RWY} on piecewise
+smooth planar domains and \cite[Corollary~3]{LF} on Lipschitz sets
+for $p>2(d-1)$ with $\rho_-$ bounded. We extend both the latter
+formula and the Riesz difference in \cite[Theorem~2]{LF}, using
+only their mean gap formula for bounded coefficients.
+Section~\ref{sec:robin} controls the negative tail by the excess kinetic
+energy at high frequencies and its $L^1$ norm at low frequencies.
+No dynamical assumption is needed.
+
+Integrability alone fails for negative data. On the upper unit half-disk
+set $\rho(x)=-1/(|x|\log^{3/2}(1/|x|))$ for $0<|x|<e^{-1}$ on the
+diameter and zero elsewhere. For $L>1$, $u_L(r)=\min\{1,L^{-1}\log(1/r)\}$
+has squared norm $O(L^{-2})$ and Dirichlet energy $\pi/L$. The boundary
+term on $|x|<e^{-L}$ alone is $-4/\sqrt L$, so the Rayleigh quotients
+are unbounded below.
+
+\subsection{Geometric consequences and dependencies}
+
+External periodic-nullity results enter only the applications
+in Section~\ref{sec:geometry}.
+\begin{enumerate}
+\item If the boundary is locally smooth off a surface-null set, the
+regular periodic states are null and both counts satisfy \eqref{eq:law}.
+We use the formal path theorem of Peng and Wu~\cite[Theorem~B]{PW}
+on individual mirror germs. The faces need no uniform angle or
+curvature bound. We also give a finite dissection result in which
+each occupied side of a physical slit contributes separately.
+\item In the plane, \eqref{eq:jet} almost everywhere suffices for both
+counts by Wu and Peng~\cite[Corollary~11.2]{WP}, with the five
+formal-optics hypotheses stated there. This includes bounded convex
+domains, $C^{1,1}$ boundaries and Lipschitz charts whose slopes have
+locally bounded variation. The periodic nullity in the convex and
+$C^{1,1}$ cases is already part of that corollary.
+\item In every dimension a covering almost everywhere by measurable
+subsets of countably many $C^{k(d)}$ hypersurfaces with matching
+tangents suffices for the Dirichlet law, using
+\cite[Corollary~11.1]{WP} under the same hypotheses. For Neumann we
+assume in addition \eqref{eq:jet} almost everywhere. Here $k(2)=2$,
+$k(3)=8$ and the higher bounds are given in \cite[(1.1)]{WP}.
+\end{enumerate}
+Section~\ref{sec:powers} applies \eqref{eq:remainder} to high Cartesian
+powers using two theorems of Perreault. The ordinary two-term law
+remains unresolved here for general Lipschitz and $C^{1,\alpha}$
+domains, $0<\alpha<1$. Section~\ref{sec:limits} explains the obstruction
+to reflection in this range. For $d\ge3$ focal returns remain an issue
+even on $C^{1,1}$ tables.
+
+\subsection{Relation to earlier work}
+
+\paragraph{Ordinary counts and averages.}
+Ivrii's two-term theorem for smooth boundaries
+\cite{I80} isolates the effect of periodic rays. On Lipschitz domains
+the ordinary remainders of Netrusov and Safarov~\cite{NS},
+as recorded in \cite[Theorems~3.1 and 3.2]{SF}, are $O(R^m\log R)$.
+The explicit Dirichlet estimates of Jiang and Lin~\cite[Theorem~1.5]{JL}
+also contain logarithms.
+Goel obtains a positive lower bound of surface order for the
+Dirichlet deficit $c_d|\Omega|R^d-N_D(R)$ on Lipschitz domains
+\cite[Theorem~10.1]{G1} and subsequently for open sets of finite
+volume and perimeter \cite[Theorem~4.1]{G2}. Bounding that deficit
+from above and treating Neumann data require additional estimates.
+
+Frank and Larson~\cite[Theorem~1.1]{FL} obtain both signed boundary
+terms on Lipschitz domains for every positive Riesz order.
+Averaging can hide jumps of surface order, as the staircase in
+Section~\ref{sec:limits} shows. The collar limit \eqref{eq:collar}
+controls the error in removing the short-time smoothing.
+
+\paragraph{Observation time near the wall.}
+There is a close antecedent to the choice of time in our proof.
+Ivrii~\cite[\S7.5.2, (7.5.20)--(7.5.31)]{Iv} takes the larger
+of the two capped forward and backward times in (7.5.24) and
+integrates a reciprocal residence time. In the Dirichlet setting
+of Theorem~7.5.10 there, the strip-volume hypothesis (7.5.28)
+gives the $O(h^{1-d}\log|\log h|)$ estimate of
+Corollary~7.5.12(i). Under the additional integrability condition
+(7.5.39), Theorem~7.5.10(ii) gives $O(h^{1-d})$, and
+Corollary~7.5.12(iv) controls an intermediate strip.
+Here $h=R^{-1}$.
+
+The residence time in (7.5.31) concerns a prescribed inner zone.
+Replacing it directly by the time to the end of an open chord would
+leave the width of the packet uncontrolled. In
+Section~\ref{sec:chords} we translate the center a small distance
+towards the exterior and measure a chord through the translated
+point. The original center then has room for the whole moving ball.
+The integral on each chord is $2\log 2$. This gives an
+integrable majorant in Euclidean Lipschitz charts for either boundary
+condition. At distances of order $h$ a separate half-space limit
+determines the sign and the factor $1/4$.
+
+\paragraph{Reflection and singular sets.}
+For earlier results on irregular coefficients and boundaries see
+Ivrii~\cite{I03} and the discussion of the $C^1$-Dini case under a dynamical
+condition in \cite[\S1]{FL}.
+Theorem~7.5.20 of \cite{Iv} imposes (7.5.39), regularity away from
+a controlled closed exceptional set as in (7.5.61)--(7.5.62), and
+the nullity condition (7.5.74) on bad rays. For piecewise smooth walls,
+Vasil'ev~\cite[Theorem~1]{V} treats local solid angles with independent
+normals under dynamical assumptions. Ivrii~\cite[Example~11.2.13]{Iv}
+already treats transversal quasipolyhedra under the stated bounds
+near their singular sets. Our smooth-face argument requires only a
+surface-null exceptional set within the Lipschitz class. It does not
+require an integral bound on inverse distance to that set.
+
+Our starting point for interior propagation is the packet method
+for smooth tables in Peng and Wu~\cite{PQ}. For independent results
+on smooth planar tables see Hu, Huang and Zou~\cite[Theorem~1.1
+and Corollary~1.2]{HHZ}. The difficulty here is that the set of
+nonsmooth points can be dense. A frequency filter produces a wave
+of fixed longitudinal length and transverse width $\sqrt h$.
+At a density point of a comparison piece the two boundary phases
+agree up to $o(1)$ in the exponent on that piece. For Neumann data the dual
+trace estimate loses a further factor $h^{-1/2}$. Sections
+\ref{sec:beams} and \ref{sec:correct} recover it by an explicit
+superposition of local Helmholtz waves. The kernels involve only
+height \emph{differences} over distances of order $h$. This is what
+allows the mean estimate \eqref{eq:jet} in place of uniform control
+of nearby slopes.
+
+\paragraph{Period and boundary data.}
+Safarov~\cite{S} studied spectral asymptotics with periodic billiards.
+The minimal period and a boundary-dependent phase already occur
+in the smooth periodic-trajectory estimates of Gureev and Safarov
+reported in \cite[Theorem~1.4]{SF}. We derive a window identity
+at individual contacts and then remove the phases.
+The companion work on smooth planar magnetic billiards
+\cite[Theorem~4]{Mag} has a related criterion for the distribution
+of primitive actions. We use its rational dilation argument here.
+For the present flow the action equals length. The issue is to obtain
+the window formula and its phases when the return map need not be
+smooth on any open neighborhood of a periodic state.
+
+In the plane, Tang and Wang~\cite{TW} use unitary transport, and Baur~\cite[Theorem~1.1,
+(1.6)]{Baur} expresses the Dirichlet deficit on a rectifiable Jordan
+domain by a sum of eigenphases. Our boundary test uses free
+resolvents in all dimensions for each boundary condition.
+Taking the imaginary part saves one differentiation. Estimating
+the resulting nonlocal integral remains a separate problem.
+
+\section{Free comparison in one time direction}\label{sec:packet}
+
+We take the complex inner product linear in its first argument. We use $\widehat
+v(\xi)=\int e^{-ix\cdot\xi}v(x)\,dx$ and $P_0=|D_x|$ in free space. In any
+comparison the packet is supported inside the domain and identified with its
+zero extension.
+
+We apply the following comparison to a diagonal matrix element.
+This is where the freedom to use just one of the two directions enters.
+We call an error rapidly decreasing in $Q$ if it is $O_M(Q^{-M})$ for every $M$.
+\begin{samepage}
+\begin{lemma}[A Fourier Tauberian comparison]\label{lem:taub}
+Suppose two positive finite measures $\mu,\mu_0$ of equal mass $O(1)$ have first
+absolute moments $O(R)$. On $[-T,T]$ let their Fourier transforms differ by
+$O_M(Q^{-M})$ for all $M$, with $Q\ge2$ and $RT\le C Q^C$. Then for any fixed
+positive integer $n$,
+\begin{equation}\label{eq:taub}
+ \left|\mu((-\infty,R])-\mu_0((-\infty,R])\right|
+ \le C_n\int (1+T|s-R|)^{-n}d\mu_0(s)+O_M(Q^{-M}).
+\end{equation}
+\end{lemma}
+\end{samepage}
+\begin{proof}
+Choose an even nonnegative Schwartz function $\rho$ of integral one, positive on
+$[-1,1]$, with Fourier support in $(-1,1)$, by squaring a rescaled band-limited
+function. Smooth the step by $\rho_T=T\rho(T\,\cdot)$. The difference for the
+smoothed step is bounded by a constant times
+$\int_0^T\min(CRt,C_MQ^{-M})dt/t$, which is rapidly decreasing in $Q$ after increasing $M$.
+Indeed, for $\delta_0=C_MQ^{-M}$ the bound is at most
+$C\delta_0(1+\log_+(CRT/\delta_0))$. The integral bound comes from Fourier
+inversion of the derivative of the smoothed step.
+Equal masses cancel the constant, and the first moments give the bound $CRt$ at
+the origin. The step error is rapidly decreasing in $T|s-R|$. For each interval
+of length $1/T$ centered at $u$ its $\mu$-mass is bounded by
+$C\int\rho(T(s-u))\,d\mu_0(s)+O_M(Q^{-M})$ by positivity and Fourier inversion.
+The constants are uniform in $u$ because translation only modulates
+the Fourier transform. Summing these estimates against the step error proves
+\eqref{eq:taub}, including either value at a jump.
+\end{proof}
+
+\subsection{Packets in a moving ball}
+
+Let $w\asymp t$, $Q=Rt$ large, and
+\[
+ \psi_k(y)=w^{-d/2}a((y-x)/w)e^{ik\cdot(y-x)},\quad
+ k=\ell v,\quad R/2\le\ell\le2R,\quad |v|=1.
+\]
+The amplitudes are bounded in $C_c^\infty(B(0,1))$. Assume that for \emph{one}
+sign the balls of radius $4w$ about $x\pm s v$ for $0\le s\le T$ are inside
+$\Omega$, and $T\le t Q^{1/2}$. Then \eqref{eq:taub} applies to the two spectral
+measures of $\psi_k$ for $P,P_0$.
+
+On the initial packet $P\psi_k$ agrees with the restriction of $P_0\psi_k$ up to
+$O_M(R Q^{-M})$ in $L^2$. Expand $\sqrt u$ at $u=1$ through degree $M-1$ for
+$u=A/\ell^2$. The scalar error is bounded by $C_M|u-1|^M$ on $[0,\infty)$ for
+integers $M\ge1$. All polynomial terms are local and
+$\|(A/\ell^2-1)^M\psi_k\|\le C_M Q^{-M}$ by differentiation.
+
+The free wave $e^{-isP_0}\psi_k$ is rapidly decreasing in $Q$ in the $L^2$ norm
+outside $|y-x-sv|<2w$, with the same estimate after a fixed number of
+derivatives divided by the corresponding powers of $R$. Indeed, after modulation
+and translation the Fourier multiplier on $\widehat a(\eta)$ is
+\[
+ \exp[-is(|k+\eta/w|-\ell-v\cdot\eta/w)].
+\]
+For $|\eta|\le\ell w/2$ the exponent in absolute value is at most $C
+Q^{-1/2}|\eta|^2$. Expand the real phase in a Taylor series in $\eta/(\ell w)$ and the
+exponential in the phase. More explicitly, a phase truncation of degree $J$
+costs $C_J Q^{1/2-J}|\eta|^{J+1}$, and truncating the exponential of the real
+polynomial phase after degree $J$ costs $C_J Q^{-(J+1)/2}|\eta|^{2J+2}$. The
+latter estimate uses the Taylor formula on the real axis.
+Extending the polynomial multipliers to all frequencies costs only
+a Schwartz tail. In physical space they preserve the support of $a$.
+Time derivatives use the same expansion for $|k+\eta/w|/R$.
+
+Cut this free solution off at distance $3w$ from the moving center with cutoff
+one up to $2w$. Its wave-equation residual is $O_M(R^2 Q^{-M})$ and its initial
+velocity error is $O_M(RQ^{-M})$. Duhamel's formula and $\|\sin(sP)/P\|\le |s|$
+give error $O_M(Q^{-M})$ in the solution, since $RT\le Q^{3/2}$. The cutoff wave
+satisfies either boundary condition. This proves comparison in the chosen time
+direction. The scalar autocorrelation at the opposite time is the complex
+conjugate of the one just estimated, giving the required two-sided interval. The
+first moment bound follows from the form norm.
+
+\subsection{Integration over radial frequency}
+
+For fixed $x,v$, take $T$ and the amplitude independent of $\ell$. With $n>1$, integrating the
+right side of \eqref{eq:taub} with $\ell^{d-1}d\ell$ over this shell gives
+\begin{equation}\label{eq:shell}
+ C R^m/T+O_M(R^d Q^{-M}).
+\end{equation}
+In the free integral substitute frequency $\ell v+\eta/w$. For $|\eta|/w<R/4$
+the derivative of its norm in $\ell$ is bounded below by
+$(\ell-R/4)/(\ell+R/4)\ge1/3$. Integrate first in $\ell$ and use Plancherel. The
+other $\eta$ give the rapid error. For $|k|<R/2$ the spectral mass above $R$ is
+$O_M(Q^{-M})$, and for $|k|>2R$ the mass below $R$ is $O_M((w|k|)^{-M})$, for
+both operators. These follow by applying powers of $A-|k|^2$ and dividing by the
+spectral gap in squared frequency. The respective gaps are at least $3R^2/4$ and
+$3|k|^2/4$.
+Taking the decay order above $d$ before integrating, the errors are again $O_M(R^d Q^{-M})$.
+
+\section{A translated chord estimate}\label{sec:chords}
+
+A moving packet needs a tube of positive radius. We first estimate
+the cost of a line with zero radius and then transfer this estimate
+to the required tubes.
+
+For $x\in\Omega$ and $v\in S^{d-1}$ let $L(x,v)$ be the larger
+distance from $x$ to the two ends of the component of
+$(x+\R v)\cap\Omega$ containing $x$. Then
+\begin{equation}\label{eq:chord}
+ \int_{\Omega\times S^{d-1}}\frac{dx\,dv}{L(x,v)}<\infty .
+\end{equation}
+For fixed $v$ slice into lines parallel to $v$. Each interval of length $l$
+costs $\int_0^l ds/\max(s,l-s)=2\log2$.
+
+The area formula for projection onto $v^\perp$ bounds the integral of the
+number of endpoints by $\int_{\partial\Omega}|\nu\cdot v|\,d\sigma$.
+The same formula discards lines hitting nondifferentiability points
+or tangent points. Each interval has two endpoints, hence
+\[
+ \int_{\Omega\times S^{d-1}}\frac{dx\,dv}{L(x,v)}
+ \le (\log 2)\int_{S^{d-1}}\int_{\partial\Omega}
+                     |\nu\cdot v|\,d\sigma\,dv .
+\]
+In particular, the cost depends on the number of intervals on the
+line, even if some intervals are arbitrarily short.
+
+\subsection{Transferring clearance from the chord}
+
+Use a finite atlas of graph cylinders with smaller cylinders covering the wall
+and a fixed buffer. In a layer $D\asymp t$ for small $t$, take $w=\eta t$ with a
+sufficiently small fixed $\eta$. In a chart with inward vertical $e$ and
+Lipschitz constant $K$, set
+\[
+ x'=x-5(1+K)w e .
+\]
+
+Choose $\eta$ so that $x'$ is still inside and $D(x')\asymp t$.
+Follow the longer direction from $x'$ along the line parallel to $v$.
+As long as this segment stays above the graph, the parallel segment
+from $x$ has vertical clearance at least $5(1+K)w$. Moving anywhere
+in a ball of radius $4w$ decreases the clearance by at most $4(1+K)w$.
+A fixed time $T_0>0$ takes care of the chart buffer. Thus we may take
+\begin{equation}\label{eq:time}
+ T=\min(T_0,L(x',v)/2,t(Rt)^{1/2}).
+\end{equation}
+
+See Figure~\ref{fig:tube}. We choose charts measurably, for instance the first
+eligible one. At a fixed scale each shift is a translation. The translated
+dyadic layers have bounded overlap because distance stays comparable to $t$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.15cm,y=1.15cm,>=stealth,font=\small]
+  \fill[black!6] (-2.55,-1.72) -- (-2.55,.5) -- (-2.05,0)
+    -- (-.85,-1.2) -- (.25,-1.33) -- (1.4,-.45) -- (2.1,-.97)
+    -- (3.25,-.32) -- (4.25,-.88) -- (5.3,-.55) -- (5.9,-.75)
+    -- (6.8,0) -- (7.35,.45) -- (7.35,-1.72) -- cycle;
+  \draw[thick] (-2.55,.5) -- (-2.05,0) -- (-.85,-1.2) -- (.25,-1.33)
+    -- (1.4,-.45) -- (2.1,-.97) -- (3.25,-.32) -- (4.25,-.88)
+    -- (5.3,-.55) -- (5.9,-.75) -- (6.8,0) -- (7.35,.45);
+  \draw[draw=sea,fill=sea!8] (0,.6) -- (3.4,.6)
+    arc[start angle=-90,end angle=90,radius=.4] -- (0,1.4)
+    arc[start angle=90,end angle=270,radius=.4];
+  \draw[sea,dashed] (3.4,1) circle (.4);
+  \draw[sea,->] (0,1) -- (3.4,1) node[midway,above] {$v$};
+  \draw[sea,<->] (3.4,1) -- (3.4,1.4);
+  \node[sea,above] at (3.4,1.4) {$4w$};
+  \draw[dashed,ink] (-2.05,0) -- (6.8,0);
+  \draw[ink,->] (0,1) -- (0,.06);
+  \draw[ink,<->] (.03,.23) -- (6.8,.23)
+    node[midway,fill=white,inner sep=1pt] {$L(x',v)$};
+  \draw[ink] (6.8,.32) -- (6.8,0);
+  \foreach \a in {-2.05,0,6.8}{\fill[ink] (\a,0) circle (1.45pt);}
+  \fill[ink] (0,1) circle (1.45pt);
+  \node[left] at (0,1) {$x$};
+  \node[below left] at (0,0) {$x'$};
+  \node[left] at (-.18,.5) {$5(1+K)w$};
+  \node at (5.55,1.12) {$\Omega$};
+  \node at (2.4,-1.38) {$\Omega^c$};
+\end{tikzpicture}
+\caption{The auxiliary chord passes through $x'$. The packet travels
+from $x$ in the longer direction of the chord. The tube is drawn
+up to half the available length, before the other time cutoffs.}
+\label{fig:tube}
+\end{figure}
+
+\subsection{The localized trace}
+
+Let $b_t$ be any smooth function supported at $D\asymp t$ with derivatives of
+order $j$ bounded by $C_j t^{-j}$. Take a real $L^2$-normalized bump $a_0$
+supported in the unit ball. Use the packets with amplitude
+$a(u)=a_0(u)b_t(x+wu)$. Plancherel in $k$, followed by integration in $x$, gives
+exactly
+\[
+ \int |b_t|^2 e_R =
+ (2\pi)^{-d}\iint\langle \ind_{[0,R]}(P)\psi_k,\psi_k\rangle\,dk\,dx.
+\]
+
+The free formula gives $c_d R^d\int |b_t|^2$. Only centers in a
+slightly enlarged layer occur. Its volume is $O(t)$ by the Lipschitz
+charts. Summing the differences over dyadic scales with $M/R\le t\le a$,
+for $M$ sufficiently large and $a$ sufficiently small, gives
+\begin{equation}\label{eq:dyadic}
+ \begin{aligned}
+ &R^{-m}\sum_t\left|\int_\Omega |b_t|^2(e_R-c_dR^d)\,dx\right|\\
+ &\hspace{1.7em}\le C\left(a+M^{-1/2}
+   +\int_{\{D<Ca\}\times S^{d-1}}\frac{dx\,dv}{L(x,v)}\right).
+ \end{aligned}
+\end{equation}
+
+Indeed, by \eqref{eq:time}, $T^{-1}\le T_0^{-1}+2/L(x',v)+t^{-1}(Rt)^{-1/2}$.
+The three terms give $O(t)$, the shifted chord integral, and
+$O((Rt)^{-1/2})$ per layer. The rapid error in \eqref{eq:shell} costs
+$O((Rt)^{1-N})$ with any fixed $N>2$ when the decay order is chosen
+independently of the lower cutoff $M$.
+These terms form summable geometric series. For the chord term, translate
+back in each chart and use the bounded overlap of the shifted layers.
+
+The right side of \eqref{eq:dyadic} tends to zero by \eqref{eq:chord} and
+absolute continuity as $M\to\infty$ and $a\downarrow0$. The same bound holds for
+a bounded number of functions per scale and for signed weights with the same
+derivative bounds. Indeed write a real weight $b$ as $((p+b)^2-(p-b)^2)/4$ with
+$p=1$ on its support and supported in an enlarged layer. Such partitions and the
+regularized distance follow by a Whitney covering, averaging cube side lengths
+with a smooth partition of unity. The bound also holds at a fixed compact
+interior cutoff with $O(1)$ right side by using a fixed sufficiently small ball
+and fixed time.
+
+\section{The wavelength layer and fixed frequency windows}\label{sec:layer}
+
+\subsection{A uniform diagonal bound}\label{sec:diagonal}
+
+We first show that $e_R\le C_\Omega R^d$ for $R\ge1$. One proof uses the Nash inequality
+\[
+ \|u\|_2^{2+4/d}\le C(\|\nabla u\|_2^2+\|u\|_2^2)\|u\|_1^{4/d}
+\]
+obtained by extension in Lipschitz charts (reflection and a partition are
+bounded on both $L^1$ and $H^1$). Apply it to $e^{-s(A+1)}u$ using $L^1$
+contraction and differentiate the squared $L^2$ norm. Integration gives the
+$1\to2$ bound $Cs^{-d/4}$ and by duality the $2\to\infty$ bound. Apply the
+latter at $s=R^{-2}$ to the spectral subspace and undo the heat factor there.
+This gives the asserted bound on the squared norm of point
+evaluation. In particular the region $D\le C M/R$ contributes
+$O_\Omega(M R^m)$ to the absolute error. Fix $M$ large and $a$ small.
+A smooth dyadic partition in the intervening layers, \eqref{eq:dyadic}, and the
+fixed compact interior estimate now prove \eqref{eq:remainder}.
+
+\subsection{Blowing up the spectral projector}
+
+We give details of the local limit, including Neumann. At a point $p$ of
+differentiability in a Lipschitz chart the dilates $\Omega_h=(\Omega-p)/h$
+converge on compact sets to the tangent half-space $H_p$, in the sense of
+locally uniform convergence of the defining graphs. With $h=R^{-1}$, for every
+fixed $X\in H_p$,
+\begin{equation}\label{eq:tangent}
+ \begin{aligned}
+ h^d e_{1/h}(p+hX)&\longrightarrow
+ c_d+\epsilon B(\operatorname{dist}(X,\partial H_p)),\\
+ B(s)&=(2\pi)^{-d}\int_{|\xi|\le1}\cos(2s\xi_d)\,d\xi .
+ \end{aligned}
+\end{equation}
+
+To see this, compress data to the varying domains and extend outputs by zero.
+For fixed $F\in L^2(\R^d)$ the resolvent at $-1$ minimizes
+\[
+ \int_{\Omega_h}\big(|\nabla u|^2+|u|^2-2\operatorname{Re}(F\bar u)\big)\,dX
+\]
+over the appropriate form domain. The minimizers have bounded $H^1$
+norms on their domains. Any weak limit of the zero-extended functions and
+gradients vanishes off the closed half-space and is a function and its gradient
+on the open half-space, by interior testing. For Neumann data we extend the
+gradient as a separate vector field.
+We identify it as the gradient of the weak limit only in $H_p$.
+In the Dirichlet case the zero extensions are bounded in $H^1(\R^d)$ and the
+limit has zero trace. Weak lower semicontinuity gives the lower bound for the
+energy. Recovery uses smooth compactly supported interior functions for
+Dirichlet and restrictions of smooth compactly supported ambient functions for
+Neumann, followed by density. The minimum values therefore converge, and
+convergence of the sums of squared norms gives strong $L^2$ resolvent
+convergence. Continuous functional calculus for these bounded zero-extended
+resolvents, then approximation of the step at $1/2$, gives strong convergence of
+the frequency-one projectors. Indeed the extra zero space of the extended
+resolvent lies below
+the threshold, and the half-space Laplacian has no point spectrum
+by odd or even reflection.
+
+On a fixed interior ball the functions in the range of these projectors have
+$C^1$ norm bounded on a smaller ball by a constant times their global $L^2$
+norm. Indeed all fixed powers of the Laplacian have $L^2$ norm bounded by the
+same global norm, so iterate interior elliptic estimates and use Sobolev
+embedding. Point evaluation on the range can thus be approximated in operator
+norm by a fixed small-ball average, uniformly in $h$.
+
+For a unit-mass averaging kernel $\rho_\eta$ centered at $X$
+the squared norm of the averaging functional is $\langle E_h\rho_\eta,\rho_\eta\rangle$, where $E_h$ is the
+extended projector. It converges for fixed $\eta$ by strong convergence.
+The error in the evaluation functional is $O(\eta)$ uniformly in $h$. Passing to
+the point and using the reflected kernel gives \eqref{eq:tangent}.
+
+\subsection{The signed coefficient}
+
+Use a radial nonnegative unit-integral smooth mollifier supported in the unit
+ball. Convolve the indicator of $\{\operatorname{dist}(\cdot,\Omega^c)\le 2Mh\}$
+with its dilate of radius $Mh$ to get $p_{M,h}$. This equals one for $D\le Mh$
+and zero for $D>3Mh$. In blow-up coordinates it tends to a function $p_*(s/M)$
+of normal distance, one up to 1 and zero after 3. This follows from the graph
+convergence and radial symmetry. In a graph chart integrate first on vertical
+lines $x=p+h u e$, $u>0$. If $\alpha=|\nu(p)\cdot e|$, then the limiting
+distance in \eqref{eq:tangent} is $\alpha u$, and $dx=h\alpha\,d\sigma(p)\,du$.
+Here $\alpha$ is bounded away from zero. A smooth partition in the charts,
+\eqref{eq:tangent} and the uniform diagonal bound give
+\[
+ \lim_{R\to\infty}R^{-m}\int p_{M,h}(e_R-c_dR^d)
+ =\epsilon\,\sigma(\partial\Omega)\int_0^\infty p_*(s/M)B(s)\,ds.
+\]
+
+For fixed $M$ the $u$ range is bounded. The change $s=\alpha u$
+cancels the factor $\alpha$ in the volume element. The Fourier
+transform of the ball gives $B(s)=O((1+s)^{-(d+1)/2})$, integrable
+also when $d=2$. With $A_*(t)=|B^m|(1-t^2)_+^{m/2}$, inversion gives
+\[
+ \int_0^\infty B(s)\,ds
+   =\frac{(2\pi)^{-d}}4\int_{\R}\widehat A_*(u)\,du
+   =\frac{c_m}{4}.
+\]
+At fixed $M,a$ and sufficiently large $R$, the difference
+$\chi_a-p_{M,h}$ vanishes below $Mh$ and above $Ca$.
+On its two transition regions the derivatives have the layer bounds
+in \eqref{eq:dyadic}. Subdivide dyadically and use the signed version of that
+estimate. After taking the upper limit in $R$, send $M$ to infinity
+and then $a$ to zero. This proves \eqref{eq:collar} and completes
+Theorem~\ref{thm:collar}.\hfill\qedsymbol
+
+\subsection{From windows to the counting function}
+
+Subtracting counts at two nearby frequencies loses a constant
+of surface order. We recover that constant using \eqref{eq:collar}. Let $dN$
+count frequencies, including zero, with multiplicity.
+\begin{lemma}\label{lem:windows}
+For either boundary condition,
+\begin{equation}\label{eq:windows}
+ \text{\eqref{eq:law}}\quad\Longleftrightarrow\quad
+ R^{-m}dN(R+s)\ \longrightarrow\ \kappa_d|\Omega|\,ds
+ \quad\text{vaguely on }\R.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Here the translated measure is zero below $-R$. Necessity follows by
+subtraction. Assume the window limit. From \eqref{eq:remainder}, masses of
+translated unit intervals after normalization are bounded by $C(1+|s|)^m$ for
+$R\ge1$. In particular Schwartz tests are allowed. For fixed $a$ put
+$b=\beta(\delta/a)$. For real $b$ we write
+$N_b(R)=\int_\Omega b^2 e_R\,dx$. With
+\[
+ E(a)=\limsup_{R\to\infty}\left|R^{-m}\int\chi_a(e_R-c_dR^d)
+                           -\epsilon c_m\sigma(\partial\Omega)/4\right|
+\]
+we have $E(a)\to0$. Any subsequential vague limit $\mu_b$ of $R^{-m}dN_b(R+s)$
+is between zero and the constant density in \eqref{eq:windows}.
+
+In particular $\mu_b$ has no atoms. Subtracting the two endpoint
+formulas for the collar gives, on every bounded interval $I$,
+\[
+ \left|\mu_b(I)-\kappa_d|I|\int_\Omega b^2\,dx\right|\le 2E(a).
+\]
+The surface polynomial in the collar cancels to leading order,
+since $(R+s)^m/R^m\to1$ at each fixed endpoint $s$. In particular integration
+against any test of bounded variation vanishing at infinity with rapid decay
+costs at most $2E(a)$ times its total variation, by integration by parts.
+
+We next use a short-time identity for $b\in C_c^\infty(\Omega)$. Take an even
+nonnegative Schwartz probability density $\rho$ with Fourier support strictly
+inside the distance from $\operatorname{supp} b$ to the wall. For
+$F_R=\ind_{[-R,R]}*\rho$,
+\begin{equation}\label{eq:cosine}
+ \int F_R(k)\,dN_b(k)=\int_0^\infty F_R(k)\,\kappa_d\,k^m\,dk\int b^2\,dx.
+\end{equation}
+Finite propagation makes the localized cosine kernels identical to the free ones
+on the indicated time interval. This follows by the local wave energy identity
+on backward cones in the interior. Integrate the even test and take the trace.
+The Fourier integral on the right differs from $c_d R^d\int b^2$ by
+$O_b(R^{d-2})$, by evenness and the finite second moment. The step minus its
+smoothing, translated by $R$, is up to a rapidly small negative-end tail the
+function
+\[
+ J(s)=\ind_{s\le0}-\int_s^\infty\rho(u)\,du .
+\]
+It has integral zero, variation at most two and rapid decay. A discontinuity at
+zero is harmless for an atomless limit, by approximation on a short interval.
+Consequently the normalized limsup error in the interior count is at most
+$4E(a)$, even though the choice of smoothing depends on $a$. Adding the collar
+gives a limsup at most $5E(a)$ in the full
+normalized error. Sending $a\downarrow0$ proves \eqref{eq:windows}.
+\end{proof}
+
+\noindent Whenever the window limit holds locally for each fixed $b$,
+\eqref{eq:cosine} gives the interior $o(R^m)$ directly and \eqref{eq:collar}
+gives \eqref{eq:law}.
+
+\subsection{Robin comparison for integrable coefficients}\label{sec:robin}
+
+We prove Theorem~\ref{thm:robin}. First, $q_{\rho_+}$ is closed.
+A Cauchy sequence for its form norm converges in $H^1$ and its
+weighted traces converge in $L^2$. A subsequence of the unweighted
+traces converges almost everywhere, identifying the weighted limit.
+The domain contains $C_c^\infty(\Omega)$. The relative bound on
+$\rho_-$ now gives a closed lower semibounded form with compact
+resolvent. The sufficient conditions stated above follow, for example,
+from \cite[Theorem~2.1]{Roz} with boundary dimension $m$, identity
+coefficients and $v_0=1$. The trace form of the negative part is
+then compact in $H^1$, hence has relative bound zero. Indeed, a
+sequence bounded in $H^1$ and tending to zero in $L^2$ is weakly
+null in $H^1$. In dimension two the integrability condition here is
+$\int\rho_-\log(2+\rho_-)\,d\sigma<\infty$.
+
+\paragraph{Two trace bounds.}
+For the Neumann eigenbasis and $S\ge1$,
+\[
+ \sum_{k_j\le S}|\gamma u_j|^2\le C_\Omega S^d
+ \quad\text{almost everywhere on }\partial\Omega .
+\]
+Indeed the diagonal bound of Section~\ref{sec:diagonal} gives an $L^\infty$
+bound $C S^{d/2}$ for every unit vector in this subspace. Traces
+preserve this bound, by taking limits on chart verticals. Take a
+countable dense set of coefficient vectors and then the supremum.
+Thus the whole subspace is in $\mathcal D_\rho$. In a fixed window
+we have the improvement
+\begin{equation}\label{eq:smalltrace}
+ \sum_{|k_j-R|\le L}\|\gamma u_j\|_2^2=o(R^{m+1})
+ \qquad(L>0\text{ fixed}).
+\end{equation}
+Indeed, for every fixed $C$,
+\[
+ \sum_{|k_j-R|\le L}\int_{D<C/R}|u_j|^2\,dx=o(R^m).
+\]
+In the vertical coordinates used after \eqref{eq:tangent}, divide
+the window diagonal by $R^d$. It tends to zero almost everywhere.
+Squeeze the rescaled cutoffs between $1\pm\delta_1$ and let
+$\delta_1\downarrow0$, using continuity of the limiting projector
+at one. The uniform diagonal bound and bounded vertical range give
+the claim. Vertical integration in a strip of width $1/R$ gives
+\[
+ \|\gamma u\|_2^2\le C R\|u\|_{L^2(D<C/R)}^2+
+ C\|u\|_{L^2(D<C/R)}\|\nabla u\|_2 .
+\]
+Sum, use Cauchy--Schwarz and note that the sum of squared gradient
+norms is $O_L(R^{m+2})$ by \eqref{eq:remainder}. This proves \eqref{eq:smalltrace}.
+
+\paragraph{Separating high frequencies.}
+Write $B_b[u]=\int b|\gamma u|^2\,d\sigma$ for $b\ge0$.
+Fix $a_0<\delta_0<1$. For a sufficiently large fixed $K>1$ let
+$Q$ project onto the Neumann frequencies up to $KR$ and put $Q'=I-Q$.
+For $0\le b\le\rho_-$ and all large $R$,
+\[
+ B_b[u]\le C_0 B_b[Qu]
+   +\delta_0\big(q_0[Q'u]-R^2\|Q'u\|_2^2\big)
+ \qquad (u\in H^1(\Omega)).
+\]
+In fact split the square with factors $C_0=1+1/\tau$ and $1+\tau$.
+Choose $\tau>0$ small and then $K$ large so that
+$(1+\tau)a_0<\delta_0(1-K^{-2})$. The same strict inequality holds
+with $a_0+C/(KR)^2$ for large $R$. This proves the estimate since
+$q_0[Q'u]\ge (KR)^2\|Q'u\|_2^2$.
+
+\paragraph{A subspace in the finite band.}
+Fix $\eta>0$ and $V\ge0$ in $L^1(\partial\Omega)$. In $\operatorname{ran} Q$
+we can impose $o(R^m)$ linear conditions such that whenever the
+remaining vector $u=\sum c_j u_j$ has no frequencies in
+$(R-\eta,R+\eta)$,
+\[
+ B_V[u]\le\tfrac12\sum_j |k_j^2-R^2|\,|c_j|^2 .
+\]
+To see this, write $V=\min(V,M)+b_M$. The form $B_{b_M}$ on this
+band has trace at most $C(KR)^d\|b_M\|_1$ by the first trace bound.
+Remove its eigenspaces above $\eta R/4$ in the $L^2$ metric. This costs
+at most $C_K\eta^{-1}R^m\|b_M\|_1$ dimensions.
+
+For the bounded part split $u=v+w$, with $w$ in $|k_j-R|\le L$
+and $v$ outside. On $w$ impose orthogonality to the eigenspaces of
+$2M B_1$ in that window above $\eta R/4$, at cost $o(R^m)$ by
+\eqref{eq:smalltrace}. For $v$, split again below and above the
+window. On either part $z\ne0$, with $\lambda=\|\nabla z\|_2/\|z\|_2$,
+the multiplicative trace inequality gives
+\[
+ 4M B_1[z]\le C_M(1+\lambda)\|z\|_2^2
+ \le\tfrac14|\lambda^2-R^2|\|z\|_2^2.
+\]
+Here $|\lambda-R|\ge L$ and $L$ is chosen large depending on $M$.
+Since $z$ lies on one side of $R$, $|\lambda^2-R^2|\|z\|_2^2$ is
+exactly its weighted gap sum. Splitting the square twice, and using
+$|k_j^2-R^2|\ge\eta R$ on the allowed frequencies, bounds
+$2M B_1[v]+2M B_1[w]$ by one quarter of the gap sum.
+The tail costs at most another quarter. Take the upper limit of the
+least codimension divided by $R^m$ and then let $M\to\infty$.
+A bounded self-adjoint operator on $L^2(\partial\Omega)$ can likewise
+be treated here by bounding its form by its norm times $B_1$.
+
+Apply this subspace estimate with $V=\rho_++C_0\rho_-$.
+On the constrained Neumann subspace $k_j\le R-\eta$ the Robin
+quotient is strictly below $R^2$. In $\mathcal D_\rho$ impose
+orthogonality to all $k_j\le R+\eta$ and the same band conditions on $Qu$.
+The high frequency estimate with $b=\rho_-$ absorbs at most $\delta_0$ of
+the excess on $Q'u$ and the band estimate at most half that on $Qu$.
+This gives a quotient strictly above $R^2$ on a subspace of
+codimension at most $N_N(R+\eta)+o(R^m)$. Min--max proves \eqref{eq:sandwich},
+hence \eqref{eq:remainder}. Applying \eqref{eq:sandwich} also at
+$R\pm\eta$ sandwiches $N_N(R)$ between shifted Robin counts.
+The shift changes the volume term by $O(\eta R^m)$, so sending
+$\eta\downarrow0$ proves transfer in both directions.
+
+\paragraph{Positive Riesz orders.}
+Integrating \eqref{eq:sandwich} up to $Y$ shows that
+\[
+ \int_0^Y |N_\rho(s)-N_N(s)|\,ds=o(Y^{m+1}).
+\]
+Indeed the integral of $N_N(s+\eta)-N_N(s-\eta)$, with zero
+extension at negative arguments, is at most $2\eta N_N(Y+\eta)$.
+First take the normalized upper limit and then let $\eta\downarrow0$.
+Thus $Y^{-m}(N_\rho(Yx)-N_N(Yx))$ tends to zero in $L^1(0,1)$
+and is uniformly bounded by \eqref{eq:remainder}. It also tends to
+zero against $2\alpha x(1-x^2)^{\alpha-1}$, by truncation of this
+integrable weight. Taking $Y=\sqrt\Lambda$ and integrating the counts
+gives a difference $o(Y^{2\alpha+m})$ in the Riesz means.
+The finitely many negative eigenvalues cost at most $O(Y^{2\alpha})$.
+The Neumann formula \cite[Theorem~1.1]{FL} gives \eqref{eq:riesz}.
+
+\paragraph{The mean gap.}
+Write $S_J(b)$ for the sum of the first $J$ eigenvalues with
+coefficient $b$, and set $R=k_J$ for the Neumann basis, indexed
+from one. Thus $J\sim c_d|\Omega|R^d$ by \eqref{eq:remainder},
+also at multiple eigenvalues. For bounded real $b$ the variational
+principle for sums gives
+\[
+ S_J(b)-S_J(0)\le \int b\sum_{j\le J}|\gamma u_j|^2\,d\sigma
+ \le S_J(0)-S_J(-b).
+\]
+By \cite[Corollary~3]{LF} both extremes divided by $J$ tend to
+$2|\Omega|^{-1}\int b\,d\sigma$. By the first trace bound the
+middle term divided by $J$ is uniformly bounded as a functional
+on $L^1$, so its limit extends to $\rho$. Testing on the same
+Neumann vectors gives the required upper bound for $S_J(\rho)-S_J(0)$.
+
+For the lower bound let $b=\rho\ind_{|\rho|\le M}$ and
+$w=\rho_-\ind_{\rho_->M}$. For any orthonormal family
+$v_1,\ldots,v_J$ in $\mathcal D_\rho$ we have
+\[
+ \sum_{i=1}^J q_0[v_i]-S_J(0)
+ \ge\sum_{i=1}^J\big(q_0[Q'v_i]-R^2\|Q'v_i\|_2^2\big).
+\]
+Indeed subtract $JR^2$ on both sides of the comparison with $S_J(0)$.
+Each mode below $R$ has total occupation at most one by Bessel's
+inequality, while the modes at $R$ cost zero. Also
+$\sum_i B_w[Qv_i]\le C_K R^d\|w\|_1$, by Bessel's inequality
+applied to boundary evaluation on $\operatorname{ran}Q$ and the
+first trace bound. Hence the high frequency estimate gives
+\[
+ \sum_{i=1}^J\big(\delta_0 q_0[v_i]-B_w[v_i]\big)
+ \ge\delta_0 S_J(0)-C_K'R^d\|w\|_1 .
+\]
+Since $q_\rho\ge (1-\delta_0)q_{b/(1-\delta_0)}+\delta_0 q_0-B_w$
+on $\mathcal D_\rho$, minimization yields
+\[
+ S_J(\rho)-S_J(0)\ge
+ (1-\delta_0)\big(S_J(b/(1-\delta_0))-S_J(0)\big)-C_K'R^d\|w\|_1 .
+\]
+Divide by $J$, apply the bounded mean gap formula, and let $M\to\infty$.
+
+In particular, writing $\mathcal R_\alpha(b)=
+\operatorname{Tr}(\Lambda-A_b)_+^\alpha$, we obtain for $\alpha\ge1$
+\[
+ \mathcal R_\alpha(0)-\mathcal R_\alpha(\rho)
+ =\frac{L_{\alpha,d-2}}{2\pi}\Lambda^{\alpha+(d-2)/2}
+        \int_{\partial\Omega}\rho\,d\sigma+o(\Lambda^{\alpha+(d-2)/2}).
+\]
+For $\alpha=1$ use $\mathcal R_1(b)=\max_{J\ge0}(J\Lambda-S_J(b))$,
+with empty sum zero. Testing the two maxima at each other's
+maximizers bounds the difference by the two corresponding gap sums.
+Both maximizing indices can be chosen asymptotic to
+$c_d|\Omega|\Lambda^{d/2}$ by \eqref{eq:remainder}, and
+$2c_d=L_{1,d-2}/(2\pi)$. For $\alpha>1$ integrate the order-one
+difference at energy $t$ from a common lower bound to $\Lambda$
+against $\alpha(\alpha-1)(\Lambda-t)^{\alpha-2}\,dt$ and use the
+beta integral. This completes the proof of Theorem~\ref{thm:robin}.\hfill\qedsymbol
+
+\subsection{High Cartesian powers}\label{sec:powers}
+
+The one-factor remainder has an application at all energies.
+
+\begin{corollary}\label{cor:powers}
+Assume the tensor-power theorems of Perreault
+\cite[Theorem~2]{PD}, \cite[Theorem~1]{PN}.
+For each bounded nonempty Lipschitz open set $\Omega\subset\R^d$,
+$d\ge2$, there is $n_0(\Omega)$ such that for every $n\ge n_0(\Omega)$
+and every $R\ge0$, with both counts including equality at $R$,
+\[
+ N_D(\Omega^n;R)\le c_{nd}|\Omega|^n R^{nd}<N_N(\Omega^n;R).
+\]
+\end{corollary}
+\begin{proof}
+The hypotheses on one factor in the cited theorems are respectively
+$N_D(R)\le c_d|\Omega|R^d+CR^m$ and
+$N_N(R)\ge c_d|\Omega|R^d-CR^m$ for all $R\ge0$, in their energy
+variable $\tau=R^2$. Theorem~\ref{thm:collar} gives both at large
+$R$. Increase $C$ on a bounded interval, using the positive first
+Dirichlet frequency and $N_N\ge0$ at the origin. Take the larger
+of the two thresholds. For the Dirichlet hypothesis one could
+also use \cite[Theorem~4.1]{G2}.
+\end{proof}
+
+\section{Billiard rays and interior spectral windows}\label{sec:rays}
+
+\subsection{The flow on a set of full measure}
+
+On the boundary section the measure is $|\nu\cdot v|\,d\sigma\,dv$. For fixed
+direction the projection from a differentiable wall to $v^\perp$ has absolute
+Jacobian $|\nu\cdot v|$. The area formula with multiplicity identifies this
+measure on entry and exit by pairing the two ends of each open interval. The
+projections of nondifferentiability points and tangent points are negligible,
+and at a transverse differentiability point a ray on the inward side starts with
+a positive interior segment. Reflection in the tangent plane preserves the
+conditional angular flux. Hence the section map is invertible and measure
+preserving modulo null sets. Measurability follows from graph charts and testing
+compact subsegments of the open flights. All iterates avoid any prescribed
+surface-null set almost surely.
+
+On this finite measure section recurrence to the sets of flight time $>1/n$
+shows that the sums of flight times diverge in both directions almost surely.
+The suspension is volume times angular measure by line slicing. In particular
+hitting a corner, grazing, and infinitely many bounces in bounded time are all
+exceptional in the assertions below.
+
+\subsection{Comparison surfaces and contact coordinates}\label{sec:jets}
+
+We record two consequences of \eqref{eq:jet}. Write
+$P_{u_0}(u_0+w)=F(u_0)+\nabla F(u_0)\cdot w+w^TH_0w/2$.
+At a differentiability point satisfying \eqref{eq:jet},
+\[
+ \left(\frac1{|B_s|}\int_{B_s(u_0)}
+                 |F-P_{u_0}|^2\right)^{1/2}=o(s^2).
+\]
+Indeed Poincar\'e's inequality gives this estimate after subtraction
+of the mean. The differences of the means on successive concentric
+dyadic balls are then $o(s^2)$, summably down to the point value zero.
+
+The coefficients are measurable. For example $H_0$ can be read from
+the limits of the first moments of the rescaled gradient increments.
+Lusin's and Egorov's theorems give countably many compact sets
+covering almost all base points on which the coefficients are
+continuous and the estimates uniform. It suffices to use dyadic
+radii, by comparison with the next larger ball. For two points
+$u,v$ on one compact set at distance $s$, compare their polynomials
+on $B_s(v)\subset B_{2s}(u)$. The normalized $L^2$ norm of their
+difference is $o(s^2)$. Equivalence of norms for quadratics on the
+unit ball gives
+\[
+ |D^j(P_u-P_v)(v)|=o(s^{2-j})\qquad(0\le j\le2).
+\]
+These are the Whitney conditions. The $C^2$ extension theorem
+proves \eqref{eq:pieces}, with matching second jets as well.
+
+At a fixed hit take orthonormal physical coordinates $(y,z)$
+with inward normal $e_d$ and origin at the hit. The original graph
+need not be a graph over its tangent plane. Parametrize it instead by
+\begin{equation}\label{eq:oblique}
+ X(u)=(u+\lambda f(u),f(u)),\qquad \lambda\in\R^m,\qquad
+ f(0)=0,\quad f(u)=o(|u|).
+\end{equation}
+Here $u$ parametrizes the tangent plane by the linear part of the
+original chart. The original vertical, divided by its positive
+inward normal component, becomes $(\lambda,1)$. In particular
+$f$ is a constant times the original height minus its affine part,
+in linearly changed variables. Thus $X$ is bi-Lipschitz and
+$d\sigma\asymp du$. Under \eqref{eq:jet} we have, for fixed $K$,
+\begin{equation}\label{eq:blowjet}
+ f(rY)/r^2\ \longrightarrow\ \tfrac12 Y^THY
+           \quad\text{in }W^{1,2}(B_K),\qquad r\downarrow0 .
+\end{equation}
+The linear change sends balls into comparable balls, and the height
+estimate above supplies the zeroth order convergence. The matrix
+$H$ is the Hessian of the comparison surface written over the
+tangent plane, since $y=u+O(|u|^2)$ on that surface. The outward
+normal of the actual wall is the normalization of
+\[
+ (\nabla f,-1-\lambda\cdot\nabla f).
+\]
+Indeed this vector annihilates $DX$ and pairs to $-1$ with the
+original inward vertical in the new normalization. Its length is
+bounded below by $(1+|\lambda|^2)^{-1/2}$.
+
+For \eqref{eq:pieces} alone, choose a disjoint measurable assignment
+of comparison pieces and discard points other than density points
+of their assigned pieces. We still have \eqref{eq:oblique} at almost
+every hit, and use $H$ from the assigned surface. By invariance of
+the section measure, all the required contact properties hold
+simultaneously along almost every trajectory.
+
+\subsection{A directional spectral measure}
+
+For Sections~\ref{sec:rays}--\ref{sec:correct} put $h=R^{-1}$ and $r=\sqrt h$.
+Fix real $b\in C_c^\infty(\Omega)$ and the normalized Gaussian
+$a_0(y)=\pi^{-d/4}\exp(-|y|^2/2)$. For $x\in\R^d$ and $v\in S^{d-1}$ put
+\[
+ \psi(y)=b(y) r^{-d/2}a_0((y-x)/r)e^{iv\cdot(y-x)/h},\quad
+ \mu_h(ds)=r^{-1}\,d\langle E_{P-R}(s)\psi,\psi\rangle .
+\]
+Under the hypotheses of Theorem~\ref{thm:reflect}, our aim is
+to show that, for almost all $(x,v)$, the following vague convergence
+holds
+\begin{equation}\label{eq:packet}
+ \mu_h\ \longrightarrow\
+ (2\pi)^{-d} C_0 |b(x)|^2\,ds,\qquad
+ C_0=\int_{\R^{m}}|\widehat a_0(0,\eta)|^2\,d\eta.
+\end{equation}
+
+If $x$ is outside the support of $b$ this is immediate. For a short fixed time
+interval about zero the autocorrelation agrees with the free one to
+$O(h^\infty)$, meaning $O_N(h^N)$ for every $N$. For example use a moving cutoff
+of small \emph{fixed} radius inside the domain. In the moving frame the
+multiplier from Section~\ref{sec:packet} at width $r$ has uniformly bounded
+Schwartz seminorms after application to the transformed amplitude and a smooth
+frequency cutoff supported in $|\eta|<1/(2r)$ and equal to one for $|\eta|\le
+1/(4r)$. Indeed its phase derivatives grow at most polynomially in $\eta$, since
+$h=r^2$. The tail and the initial velocity errors are rapidly small as before.
+The comparison is uniform for centers near the support. For distant centers the
+initial norm is rapidly small with arbitrary polynomial spatial decay.
+
+The free spectral measure divided by $r$ has uniformly bounded unit-interval
+masses. In variables $\eta=r(\xi-Rv)$ the density \emph{before} division by $r$
+and pushforward is $(2\pi)^{-d}|\widehat{a_0 b(x+r\,\cdot)}(\eta)|^2$. On
+$|\eta|<1/(2r)$ the derivative of $|Rv+\eta/r|$ along $v$ is at least $c/r$. The
+tail is rapidly small. At fixed offset $s=|Rv+\eta/r|-R$ and fixed
+$\eta_\perp$, the longitudinal coordinate tends to zero and its
+Jacobian with respect to $s$ is asymptotic to $r$.
+Dominated convergence gives \eqref{eq:packet} for the free measure. A
+nonnegative Schwartz majorant of a unit interval with sufficiently small Fourier
+support, and all its translates, now give
+\begin{equation}\label{eq:localmass}
+ \sup_s\mu_h([s,s+1])\le C_N(1+|x|)^{-N}.
+\end{equation}
+Thus every subsequential limit is tempered and has the indicated Fourier transform near zero.
+
+\subsection{Recovering the trace}
+
+We record why \eqref{eq:packet} suffices. For a Schwartz test $g$, integrate
+$\mu_h(g)$ against $dx\,dv$. Plancherel in $x$ gives the following integral for
+the $j$th eigenfunction before division by $r$,
+\[
+ \begin{aligned}
+ \iint |\langle u_j,\psi\rangle|^2\,dx\,dv
+   &=(2\pi)^{-d}\int |\widehat{b u_j}(\xi)|^2 W_R(\xi)\,d\xi,\\
+ W_R(\xi)&=r^d\int_{S^{d-1}}|\widehat a_0(r(\xi-Rv))|^2\,dv .
+ \end{aligned}
+\]
+The quotient $W_R/(r R^{-m})$ is bounded and tends uniformly to $C_0$ for
+$\big||\xi|-R\big|\le L$ for every fixed $L$. Indeed near $|\xi|\asymp R$
+rescale the angular cap about $\xi/|\xi|$ by $rR$, using Gaussian decay away
+from the cap. The factor is exactly
+$r^d(rR)^{-m}=rR^{-m}$. Outside that annulus decay dominates every power. For $|k_j-R|\le L$,
+$\|(|D_x|-k_j)(b u_j)\|_2\le C_b$ by dividing the commutator $[-\Delta,b]u_j$ by
+$|D_x|+k_j$ for large $R$. This controls the tails beyond any larger fixed
+radial window by the inverse square of its excess width. By \eqref{eq:remainder}
+the other $j$ contribute uniformly small tails as $L\to\infty$ for a Schwartz
+test. Thus for fixed spectral window we may first enlarge the Fourier
+radial window and then pass to the limit. Letting the spectral window
+grow last, the integrated test differs from
+$C_0R^{-m}\int g(k-R)\,dN_b(k)$ by $o(1)$. By \eqref{eq:localmass} and \eqref{eq:packet}, after
+cancelling $C_0$ we obtain
+\[
+ R^{-m}\int g(k-R)\,dN_b(k)\ \longrightarrow\
+ (2\pi)^{-d}|S^{d-1}|\int b^2\,dx\int_{\R}g(s)\,ds .
+\]
+Since $(2\pi)^{-d}|S^{d-1}|=\kappa_d$, this is precisely the local
+window limit used after \eqref{eq:cosine}.
+
+\subsection{The nonreturn estimate}
+
+It remains to identify the Fourier transform of every limit in \eqref{eq:packet}
+away from zero. Fix a complete nonperiodic trajectory from $(x,v)$ meeting only
+the good contacts of Section~\ref{sec:jets} for the chosen boundary
+condition, and a time $t_0>0$. For every Schwartz $g$
+with $\widehat g$ supported sufficiently near zero, set
+$F_h=r^{-1/2}g(P-R)\psi$. We will show
+\begin{equation}\label{eq:nonreturn}
+ \langle e^{-itP}F_h,F_h\rangle=o(1)
+\end{equation}
+for $t$ in a neighborhood of $t_0$, pointwise, with the neighborhood and the
+allowed support size independent of $g$. With the convention of
+Section~\ref{sec:packet}, the Fourier transform
+of $|g|^2\mu_h$ is the left hand side times $e^{itR}$. Dominated convergence
+uses \eqref{eq:localmass}. Taking $g(s)=g_0(\eta s)$ with $g_0(0)=1$ and then
+$\eta\downarrow0$ shows that the Fourier transform of any limit vanishes near
+$t_0$. Indeed multiplication by $|g_0(\eta\,\cdot)|^2$ tends to the identity on
+Schwartz tests. Negative times follow by conjugation. Together with the
+short-time comparison this will prove \eqref{eq:packet}.
+Only nonreturn at the particular time $t_0$ is needed for \eqref{eq:nonreturn}.
+We shall use this fact on periodic rays as well.
+
+\section{Propagation along a finite itinerary}\label{sec:beams}
+
+We construct comparison waves for \eqref{eq:nonreturn}. Only the finitely many
+hits on the chosen path are used. Constants may depend on this path, the
+observation interval and $g$. The time origin is the center of the initial
+packet. Take $\operatorname{supp}\widehat g\subset(-\tau,\tau)$ with $\tau$
+smaller than the time to either neighboring hit, and decrease it further below.
+
+The filter has stretched the original packet in the longitudinal
+direction. We call the sum of the resulting incident and reflected
+waves a train. Its transverse profile still has width $r$.
+The parameter $s$ below records time along the central ray, so two
+legs that retrace the same line still have distinct time labels.
+
+\subsection{Transport and reflection}
+
+On each straight segment use global arclength $s$ along the oriented line, with
+the value at entry equal to the time of that hit, and transverse orthonormal
+coordinates $z\in\R^m$ relative to the line. Put $G(u)=\widehat g(-u)$ and use
+\begin{equation}\label{eq:train}
+ \begin{aligned}
+ U(t,s,z)&=r^{-m/2} A(s)G(s-t)
+       \exp\{i(s+\tfrac12 z^T M(s)z-t)/h\},\\
+ M'&=-M^2,\qquad A'=-\tfrac12\operatorname{tr}(M)A .
+ \end{aligned}
+\end{equation}
+
+Here $A(s)$ denotes a scalar amplitude and $M$ is complex symmetric with
+positive imaginary part. Initially
+\[
+ M(0)=iI,\qquad A(0)=(2\pi)^{-1}b(x)\int_\R a_0(u,0)\,du .
+\]
+All matrices are propagated by $M(s+l)=M(s)(I+lM(s))^{-1}$. A null vector of
+$I+lM$ for real $l\ne0$ contradicts positivity of the imaginary part of its
+quadratic form. The new imaginary part is
+$(I+lM)^{-*}\operatorname{Im}M(I+lM)^{-1}$.
+
+At a hit of arclength $s_c$, in the coordinates of \eqref{eq:oblique}, let the
+incoming and outgoing unit directions be $(p,-q)$ and $(p,q)$, $q>0$. Let
+$L_\pm$ denote orthogonal projection of $(y,0)$ to the incoming $(-)$ and
+outgoing $(+)$ transverse coordinates. These maps are invertible since
+$L_\pm^TL_\pm=I-pp^T$ has least eigenvalue $q^2>0$. Use
+\begin{equation}\label{eq:bounce}
+ L_+^T M_+L_+=L_-^T M_-L_--2qH,\qquad A_+=\epsilon A_- .
+\end{equation}
+On the comparison graph $z=F_c(y)$ with $D^2F_c(0)=H$ the
+longitudinal coordinates are $s_c+p\cdot y\pm qF_c(y)$.
+The transverse coordinates are $L_\pm y+O(|y|^2)$, so the
+restricted phase Hessians are $L_\pm^TM_\pm L_\pm\pm qH$.
+Equation~\eqref{eq:bounce} makes them equal and preserves positivity
+of the imaginary part. On the actual wall, differentiability in
+\eqref{eq:oblique} gives transverse coordinates $L_\pm u+o(|u|)$.
+Thus for both beams the transverse distance there is at least
+$c|u|$ near the origin, even off the comparison piece.
+
+Take a short extension of the path beyond the times of interest, ending in the
+interior. On each leg use smooth spatial cutoffs equal to one near the closed
+segment and ending a short distance past each hit on the exterior continuation
+of its line. Transversality and differentiability imply that close to the
+endpoint the continued center lies outside by at least a fixed multiple of the
+distance past the endpoint. End cutoffs may therefore be made where the interior
+is a fixed positive transverse distance away. Side cutoffs cost rapid errors by
+Gaussian decay.
+
+On the first and final free extensions use the support of $G$ to put any
+remaining end cutoffs where the train vanishes for the times considered. The
+open middle portions of the segments have positive clearance after shortening at
+both ends.
+
+Choose $\tau$ and the chart neighborhoods small enough that only the two
+adjacent legs contribute near a given collision time, apart from rapid tails.
+Repeated visits to a point cause no difficulty because their times are
+separated. Write $U_0$ for the sum with these cutoffs.
+
+\subsection{Initial data and the wave residual}
+
+The initial estimates are
+\begin{equation}\label{eq:initial}
+ \|U_0(0)-F_h\|_2=o(1),\qquad h\|\partial_tU_0(0)+iP F_h\|_2=o(1).
+\end{equation}
+Indeed, the short-time free comparison of Section~\ref{sec:rays} applies in the
+Fourier integral for $g(P-R)$.
+
+With the sign convention for $G$, the starting integral is
+\[
+ F_h=\frac{1}{2\pi\sqrt r}\int_\R G(l)e^{ilR}e^{-ilP}\psi\,dl.
+\]
+In the free formula write $y=x+Sv+rZ$, $Z\perp v$, and use frequency
+$Rv+\eta/r$. After removing $e^{iS/h}$, translation by time $l$
+leaves the multiplier
+\[
+ \exp[-il(|Rv+\eta/r|-R-v\cdot\eta/r)].
+\]
+Keep the smooth frequency cutoff of Section~\ref{sec:rays} in force.
+The discarded part is rapidly small in $L^2$ even after multiplication
+by $r^{-1/2}$. On this cutoff the derivatives have polynomial bounds
+and converge on compact sets. Thus on Schwartz amplitudes the
+translated expression converges, with all fixed polynomial weights
+in physical space and uniformly for bounded $l$, to the one with
+multiplier $\exp[-il|\eta_\perp|^2/2]$.
+
+The remaining amplitude before translation tends in Schwartz space to $b(x)a_0$.
+
+In the time integral substitute $l=S+ru$. The longitudinal argument of the
+translated envelope is $-u$, and integration in $u$ gives the stated initial
+transverse Gaussian evolved by $\exp(-iS|\eta_\perp|^2/2)$, with the factor
+$G(S)/(2\pi)$. The prefactor is $r^{-m/2}$, as in \eqref{eq:train}. The
+convergence after this rescaling is in $L^2(dS\,dZ)$ by the uniform rapid tails
+in $u,Z$ and the compact time cutoff. Finally $\|(hP-1)F_h\|=O(h)$ by
+\eqref{eq:localmass}, and the time derivative of the envelope in
+\eqref{eq:train} is bounded in $L^2$.
+
+In the bulk, uniformly on the bounded time interval,
+\[
+ \|(\partial_t^2-\Delta)U_0\|_2=O(1).
+\]
+Indeed with $\phi=s+z^T Mz/2$ and $a=A(s)G(s-t)$ we have
+\[
+ \begin{aligned}
+ \nabla\phi\cdot\nabla\phi-1
+   &= z^T(M'+M^2)z+\tfrac14(z^TM'z)^2,\\
+ 2a_t+2\nabla\phi\cdot\nabla a+a\Delta\phi
+   &=(2A'+A\operatorname{tr}M)G\\
+   &\quad +(z^TM'z)a_s+\tfrac12 a\,z^TM''z .
+ \end{aligned}
+\]
+
+The dot products are bilinear. The first expression is $O(|z|^4)$ after the
+Riccati equation. The transport residual before division by $h$ is $O(|z|^2)$
+times bounded envelope factors by the amplitude equation. After taking Gaussian moments, the two errors gain factors
+$r^4=h^2$ and $r^2=h$, respectively.
+
+\subsection{The Dirichlet trace and its dual estimate}
+
+At each hit the boundary value of the Dirichlet train has
+$L^2(dt\,d\sigma)$ norm $o(1)$ under \eqref{eq:pieces}.
+On the common piece the two envelopes agree to leading order,
+the amplitudes have opposite signs and the restricted exponents
+differ by $o(1)$ on $|u|\le Kr$, by \eqref{eq:bounce}.
+On the rest of this ball the squared trace costs at most
+$C r^{-m}o((Kr)^m)$ at fixed $K$, by density. Outside the ball
+the preceding transverse lower bound gives a squared tail bounded
+by $C\int_{|Y|>K}e^{-c|Y|^2}\,dY$. Let $r\to0$ and then
+$K\to\infty$. The traces away from all hit neighborhoods are
+rapidly small.
+
+We give the dual estimate used with this error. For a homogeneous Dirichlet wave
+$V$ with bounded energy, zero final displacement and final velocity $w\in L^2$,
+the space-time normal trace satisfies
+\begin{equation}\label{eq:dirtrace}
+ \|\partial_\nu V\|_{L^2([0,T]\times\partial\Omega)}\le C_T\|w\|_2 .
+\end{equation}
+For completeness, choose a smooth field transverse outwards, with $X\cdot\nu\ge
+c>0$ a.e., by combining the chart directions with a partition of unity. On a
+smooth domain, integrate the wave equation against $2 X\cdot\nabla\overline V$
+and take real parts. The boundary term is, up to sign, $\int
+X\cdot\nu|\partial_\nu V|^2$, since the time and tangential traces vanish. The
+time endpoints and the bulk terms containing $DX$ cost at most $C(1+T)$ times
+the energy. Approximation of final velocities gives the estimate on smooth
+domains.
+
+To pass to a Lipschitz wall, mollify the signed distance (positive
+inside) with a unit-integral nonnegative smooth kernel supported
+in the ball of radius $\eta$. Its level $2\eta$ gives an inner
+approximation, since the uniform mollification error is at most $\eta$. In a
+smaller Lipschitz cylinder, the inward chart direction has derivative of signed
+distance bounded below by a positive constant a.e. in a sufficiently small
+collar. Indeed at a differentiability point with a nearest wall point the
+signed-distance gradient is the inward unit direction of a supporting ball, and
+the exterior and interior vertical cones give the lower bound
+$(1+K^2)^{-1/2}$ for its vertical component in a chart of Lipschitz
+constant $K$. Equivalently test the ball against displacements of the graph of
+horizontal length $l$ in the direction of its horizontal projection, with height
+change at most $Kl$, and let $l\downarrow0$.
+
+The same bounds hold for the mollifications in the smaller cylinders. Their
+levels are smooth graphs with uniform Lipschitz bounds and converge uniformly to
+the wall. The same transverse field works uniformly. At a differentiable wall
+point the rescaled signed distance converges uniformly on bounded sets to the
+signed distance of the tangent plane. Differentiating the convolution in
+rescaled coordinates shows convergence of the graph normals at corresponding
+vertical points and hence convergence of the surface densities a.e.
+
+The Dirichlet resolvents on the approximants converge strongly after zero
+extension by the variational argument of Section~\ref{sec:layer}, now using
+interior compact test functions in $\Omega$. For smooth compactly supported
+final velocity the waves and their time derivatives converge in $L^2$ at each
+time by the spectral theorem (truncate high frequencies using the common form
+norm). Energy bounds give weak convergence of gradients. The integration by
+parts identity against a smooth ambient test passes to the limit.
+
+In the boundary integrals, pull back to graph coordinates. The
+normal traces are weakly precompact in $L^2$ by the uniform bound,
+and the surface densities converge strongly in every finite $L^p$
+by bounded convergence. The limiting Green identity identifies
+the weak limit uniquely. This defines the distributional normal trace with
+\eqref{eq:dirtrace}, and density gives general velocities.
+
+In particular the identity is valid with the smooth incident and reflected
+beams, for each fixed $h$.
+
+\subsection{The Neumann trace loss}
+
+With the same normalization, for a Neumann adjoint wave whose final velocity has
+norm at most one and lies in $[R/2,2R]$ for $P$, and whose final displacement is
+zero, we have
+\begin{equation}\label{eq:neumann}
+ \|V(t)\|_2\le 2h,\qquad \|\nabla V(t)\|_2\le1,\qquad
+ \|V(t)\|_{L^2(\partial\Omega)}\le C r.
+\end{equation}
+The last estimate follows from the multiplicative trace inequality, obtained by
+vertical integration of the derivative of $|V|^2$ in the charts. We therefore
+need $\|h\partial_\nu U\|_{L^2(dt\,d\sigma)}=o(r)$. Mere quadratic phase
+matching gives only $o(1)$. The next section constructs a correction $W$ with
+\begin{equation}\label{eq:correction}
+ \begin{aligned}
+ \sup_t(\|W\|_2+h\|\partial_t W\|_2)&=o(1),\\
+ \sup_t h\|(\partial_t^2-\Delta)W\|_2&=o(1),\\
+ \|h\partial_\nu(U_0+W)\|_{L^2(dt\,d\sigma)}&=o(r).
+ \end{aligned}
+\end{equation}
+
+\section{Correcting the Neumann trace}\label{sec:correct}
+
+At a reflection we need a small wave whose scaled normal derivative
+cancels the defect to accuracy $o(r)$ on the wall. The defect itself
+can be much larger. We construct the wave by superposing outgoing
+plane waves with coefficients obtained by integration over the
+wall. Using the same wall for emission and restriction makes the
+kernel depend on height differences over one wavelength. A small
+set of steep slopes must be removed from the emitting set. The estimate on the receiving side must include these slopes.
+
+\subsection{Removing the outgoing carrier}
+
+Write $X(u)$ as in \eqref{eq:oblique}, and $v_+=(p,q)$, $q>0$.
+Let $n_0(u)$ be the normalization of $(Hu,-1-\lambda\cdot Hu)$.
+For the localized pair of beams at this encounter put
+\[
+ a(t,u)=e^{-i(s_c-t+v_+\cdot X(u))/h}
+                h n_0(u)\cdot\nabla U_0(t,X(u)).
+\]
+We include smooth local cutoffs in $u,t$, with support strictly
+inside the chart and equal to one near the hit for the full
+support of $G(s_c-t)$ with a time buffer. The omitted terms are
+rapidly small. Extend $a$ by zero. Replacing the true normal by
+$n_0$ costs $o(r)$ in the scaled $L^2$ trace, uniformly in $t$.
+Indeed $\|\nabla f-Hu\|_{L^2(B_s)}=o(s^{m/2+1})$ by
+\eqref{eq:blowjet}, normalization is Lipschitz on the vectors in
+question, and the scaled gradients of the beams are bounded by
+$C r^{-m/2}e^{-c|u/r|^2}$. Sum first on $B_r$, then on doubled
+annuli.
+
+For $k=0,1,2$, with norms in the chart parameters,
+\begin{equation}\label{eq:envelope}
+ \begin{aligned}
+ |\partial_t^k a(t,u)|&\le C r^{-m/2}e^{-c|u/r|^2},\\
+ \|\partial_t^k a\|_2+r\|\nabla_u\partial_t^k a\|_2&=o(1)
+ \end{aligned}
+\end{equation}
+uniformly in $t$. To see the cancellation, put $u=rY$, multiply
+the amplitudes by $r^{m/2}$, and write $\phi_\pm$ for the spatial
+phases in \eqref{eq:train}. The residual phases
+$(\phi_\pm(X(rY))-s_c-v_+\cdot X(rY))/h$ converge on bounded
+$Y$-balls in $W^{1,2}$ to
+\[
+ \tfrac12 Y^TL_-^TM_-L_-Y-qY^THY,\qquad
+ \tfrac12 Y^TL_+^TM_+L_+Y
+\]
+respectively. Indeed the longitudinal difference for the incoming
+beam is $-2q f$, while the rescaled transverse coordinates converge
+uniformly and in $W^{1,2}$ to $L_\pm Y$, with bounded first derivatives.
+The two quadratics coincide. Exponentiation preserves the convergence
+here, since the imaginary parts are nonnegative and the limiting
+gradients are bounded on compact sets. The leading prefactors
+converge to $iq A_-G(s_c-t)$ and $-iq A_+G(s_c-t)$, with first
+$Y$-derivatives tending to zero. They cancel for the Neumann sign.
+Time derivatives after demodulation act only on smooth envelopes.
+
+For the tails, the rescaled first derivatives are bounded by
+\[
+ C(1+|Y|)^C e^{-c|Y|^2}\big(1+|\nabla f(rY)|/r\big).
+\]
+The last quotient has $L^2(B_K)$ norm $O(K^{m/2+1})$ for
+$K\ge1$ within the chart scale, by \eqref{eq:blowjet}.
+Dyadic summation proves \eqref{eq:envelope}. No derivative of the
+actual normal has been taken.
+
+\subsection{Choosing the emitting set}
+
+On a small ball about $\theta=0$ let
+\[
+ Q(\theta)=\sqrt{1-|p+\theta|^2},\qquad
+ D_*(\theta)=\lambda\cdot\theta+Q(\theta)-q .
+\]
+Choose $\delta_0>0$ with $\delta_0\sup|\nabla D_*|<1/4$.
+Take a sufficiently small parameter ball $U$ about zero containing
+the data in its interior, shrinking the cutoffs as needed. Set
+\[
+ E=\{v\in U: |f(u)-f(v)|\le\delta_0|u-v|
+                               \ \text{for every }u\in U\}.
+\]
+We claim
+\begin{equation}\label{eq:bad}
+ |B_s\setminus E|=o(s^{m+2})\quad (s\downarrow0).
+\end{equation}
+In fact we may assume $|f(u)|\le\delta_0|u|/8$ on $U$.
+If $v\in B_s$ fails the test at $u$, then $|u|<2s$ and
+$l=|u-v|\le3s$. Put $g_*(u)=f(u)-u^THu/2$.
+For small $s$ we have $|g_*(u)-g_*(v)|>\delta_0 l/2$.
+By the fixed Lipschitz bound this separation, with half the
+constant, holds between two balls of radii $c l$ about the two
+points. Poincar\'e's inequality on $B_{2l}(v)$ therefore gives
+\[
+ \int_{B_{2l}(v)}|\nabla g_*|^2\ge c' l^m .
+\]
+Select disjoint such balls with fivefold enlargements covering the
+bad points. The sum of their volumes is at most
+$C\int_{B_{7s}}|\nabla g_*|^2=o(s^{m+2})$. This proves
+\eqref{eq:bad}. In particular, setting $b=a/(iq)$ on the chart,
+\[
+ \|\ind_{U\setminus E}b\|_2=o(r)
+\]
+by the Gaussian bound and dyadic summation. We will not differentiate
+$\ind_E$.
+
+\subsection{Emission and restriction}
+
+Take $\zeta\in C_c^\infty$ in the chosen frequency ball, equal
+to one near zero. For $X=(y,z)$ define
+\begin{equation}\label{eq:field}
+ \begin{aligned}
+ B_h(t,\theta)&=\int_E e^{-i(v\cdot\theta+f(v)D_*(\theta))/h}
+                                      b(t,v)\,dv,\\
+ W_c(t,X)&=\frac{e^{i(s_c-t+v_+\cdot X)/h}}{(2\pi h)^m}
+       \int e^{i(y\cdot\theta+z(Q(\theta)-q))/h}
+                                  \zeta(\theta)B_h(t,\theta)\,d\theta .
+ \end{aligned}
+\end{equation}
+Each plane wave has unit spatial covector $(p+\theta,Q(\theta))$.
+To estimate both its superposition and its trace, introduce
+\[
+ K_c(u,v)=(2\pi h)^{-m}\int
+   e^{i((u-v)\cdot\theta+(f(u)-f(v))D_*(\theta))/h}c(\theta)\,d\theta ,
+\]
+for smooth symbols supported in this ball. For $u\in U$ and $v\in E$,
+\begin{equation}\label{eq:kernel}
+ |K_c(u,v)|\le C_N h^{-m}(1+|u-v|/h)^{-N}.
+\end{equation}
+The phase gradient before division by $h$ has length at least
+$3|u-v|/4$, and higher derivatives are $O(|u-v|)$.
+Integration by parts in $\theta$ proves the bound, also with
+$f$ replaced by $\tau f$, $0\le\tau\le1$.
+
+With $c=|\zeta|^2$ and $u,v\in E$, Schur's test on the squared
+norm gives
+\[
+ (2\pi h)^{-m}\int|\zeta B_h|^2\,d\theta\le C\|b\|_2^2=o(1).
+\]
+The same holds with up to two time derivatives of $B_h$.
+Plancherel on horizontal planes now bounds the wave, its scaled
+spatial derivatives and its demodulated time derivatives in $L^2$
+on each fixed chart by $o(1)$. Multiply $W_c$ by a smooth spatial
+cutoff whose support meets the wall only in $X(U)$ and which
+equals one near $X(\operatorname{supp}_u b)$ for all relevant
+times. Such a cutoff exists since the data are supported in a
+fixed compact subset of $U$. Before cutoff, $(\Delta+R^2)W_c=0$
+at each fixed time.
+The cutoff commutator and the derivatives of the time envelope give
+the first two bounds of \eqref{eq:correction}.
+
+The estimate on the full receiving patch is
+\begin{equation}\label{eq:restriction}
+ \int_E K_c(u,v)b(t,v)\,dv=c(0)b(t,u)+o(r)
+                 \quad\text{in }L^2(U).
+\end{equation}
+First replace $f$ in the kernel by zero. The resulting convolution
+can use the full $b$ at a cost $o(r)$ by \eqref{eq:bad} and Plancherel.
+The multiplier error is bounded by $C h\|\nabla b\|_2=o(r)$ by
+\eqref{eq:envelope}.
+
+To estimate the change of kernel, integrate in $\tau$ from zero to
+one. By \eqref{eq:kernel} with symbol $iD_*c$ the extra factor
+is $|f(u)-f(v)|/h$. Set $v=u-hw$. The absolute change in output
+is bounded by
+\[
+ C_N\int \langle w\rangle^{-N}|w|\int_0^1
+       |\nabla f(u-\tau hw)|\,|b(t,u-hw)|\,d\tau\,dw ,
+ \qquad \langle w\rangle=(1+|w|^2)^{1/2},
+\]
+using absolute continuity along almost every line. Here we use a Lipschitz
+extension of $f$ to $\R^m$. For $|w|>1/r$ the Lipschitz bound and translation invariance of
+the $L^2$ norm give $O(r^{N-m-1}\|b\|_2)$, with $N>m+2$.
+For $|w|\le1/r$ the two arguments differ by at most $r$.
+Writing $\nabla f(x)=Hx+\nabla g_*(x)$, multiplication by the linear
+part costs at most
+$C(\||u| b\|_2+r\|b\|_2)=o(r)$ by \eqref{eq:envelope} and its
+Gaussian tails. For the remainder the squared norm is bounded by
+\[
+ C r^{-m}\int e^{-c|x/r|^2}|\nabla g_*(x)|^2\,dx=o(r^2),
+\]
+uniformly in these translations, by \eqref{eq:blowjet} and dyadic
+summation. Minkowski's inequality proves \eqref{eq:restriction}.
+
+After removing the outgoing carrier, the trace in \eqref{eq:field}
+is exactly the left side of \eqref{eq:restriction} with $c=\zeta$.
+For its scaled spatial gradient take $c=i(p+\theta,Q(\theta))\zeta$.
+Thus the two traces are $b+o(r)$ and $iv_+ b+o(r)$.
+Replacing $\nu$ in the latter pairing by $-e_d$ costs $o(r)$,
+since $|\nu+e_d|\le C|\nabla f|$ and the same product estimate
+applies with zero translation. The cutoff derivative contributes
+$o(h)$. The demodulated scaled normal trace is therefore
+$-iqb+o(r)=-a+o(r)$. The estimates hold uniformly on the bounded
+time interval. Adding the finitely many corrections proves
+\eqref{eq:correction}.
+
+\subsection{The pairing at the observation time}
+
+Take $U=U_0$ for Dirichlet and $U=U_0+\sum W_c$ for Neumann. Let $\Pi$ be the
+spectral projection to $[R/2,2R]$ and $w=\Pi F_h$. We have $\|w\|=O(1)$ and
+$\|F_h-w\|=O(h^\infty)$ by \eqref{eq:localmass}. Compare $U$ to $e^{-itP}F_h$ at
+time $t$ by testing their wave equations against $V(l)=\sin((t-l)P)w/P$, $0\le
+l\le t$. Here $V(t)=0$ and $V'(t)=-w$. Green's identity bounds the difference
+paired with $w$ by the initial displacement error times $\|w\|$, the initial
+velocity error times $2h\|w\|$, the integrated residual times $2h\|w\|$, and one
+boundary pairing. For Dirichlet this last term is bounded by
+$\|U_0\|_{L^2(dt\,d\sigma)}\|\partial_\nu V\|_{L^2(dt\,d\sigma)}=o(1)$. For
+Neumann it is bounded by $h^{-1}o(r)O(r)=o(1)$.
+Equations~\eqref{eq:initial}--\eqref{eq:correction} show that all other errors
+tend to zero. The estimates are valid for complex waves by sesquilinear pairing.
+
+Finally choose $\tau$ and a neighborhood of $t_0$ so short that the initial and
+observed central ray segments are disjoint in position and direction together.
+This is possible because the initial point is interior and the phase point does
+not return. If the observed center is at a reflection the positions are
+separated. If it passes through $x$ with another direction, the two phase
+gradients differ by a fixed amount on a sufficiently narrow pair of tubes. In
+the first case Gaussian decay or the longitudinal cutoffs suffice. In the second
+case integrate the constant linear oscillation of the difference of the two
+carrier directions by parts. Each derivative on the remaining localized complex
+Gaussian costs at most $O(r^{-1})$ in $L^2$, so each integration gains $h/r=r$.
+The initial train is away from the boundary, so there are no boundary terms.
+Equations~\eqref{eq:initial}, \eqref{eq:correction} give $\langle
+U(t),w\rangle=o(1)$, proving \eqref{eq:nonreturn}. The reduction in
+Section~\ref{sec:rays} now gives \eqref{eq:packet}, hence the
+local window limit. Applying \eqref{eq:cosine} in the interior and \eqref{eq:collar} in the
+collar completes the proof of Theorem~\ref{thm:reflect}.\hfill\qedsymbol
+
+\section{Geometric applications and exceptional sets}\label{sec:geometry}
+
+\subsection{Smooth open faces}
+
+Suppose $\partial\Omega$ is locally smooth off a $\sigma$-null
+set. The collision section over a transverse smooth patch and the
+space of incoming oriented lines have locally equivalent measures,
+by projection onto $v^\perp$. We show that periodicity has measure
+zero on this section, using the following specific external result.
+For a full formal identity on oriented lines obtained by a finite
+sequence of transverse reflections in formal hypersurface germs,
+the optical action vanishes \cite[Theorem~B]{PW}. We take the final
+isometry in that theorem to be the identity.
+
+Use all $2m$ local parameters of an incoming oriented line. At a transverse hit
+implicit intersection and reflection give a smooth local map. Countably many
+charts for each finite word suffice, even with repeat visits. If an
+identity-return set has positive measure, choose one word and branch with a
+density point belonging to the set. All derivatives of the return minus the
+identity vanish there. Otherwise its first nonzero homogeneous term would
+exclude a cone of positive relative measure. Taking Taylor series would give a
+formal identity on the full line space. Its action would therefore be zero. But
+for the collision points
+$P_i$ and successive outgoing directions $v_i$, with indices read
+cyclically, the action is
+\[
+ \sum_i (v_{i-1}-v_i)\cdot P_i
+    =\sum_i v_i\cdot(P_{i+1}-P_i)=\sum_i |P_{i+1}-P_i|>0.
+\]
+A single transverse reflection cannot return the direction. The contradiction
+proves nullity. In fact at each fixed point on the smooth branches there is a
+finite first nonzero order of the displacement by the same action argument.
+Stratify by this order and component. At each point one derivative of the
+previous order vanishes on that stratum and has nonzero differential. Countable
+subcovers give a countable smooth hypersurface cover.
+
+By Section~\ref{sec:rays} this applies on the section and in the flow if the
+singular set is surface-null. On a bounded Lipschitz curvilinear polyhedron with
+smooth open faces, edges, vertices and higher corners have this property. For
+the spectrum we use \eqref{eq:dyadic}, \eqref{eq:tangent}, \eqref{eq:localmass}
+and \eqref{eq:nonreturn}. Theorem~\ref{thm:reflect} gives \eqref{eq:law}.
+Equation~\eqref{eq:tangent} is evaluated only at differentiability points. The
+estimate \eqref{eq:dyadic} is uniform up to the singular locus without a bound
+on the number of nearby faces. For \eqref{eq:nonreturn} the beam construction
+needs no neighborhood of a singular ray.
+
+Equation~\eqref{eq:localmass} bounds the contribution to each normalized
+smoothed interior window integral by a constant times the excluded phase volume
+on compact sets, with integrable tails in $x$. Thus one can exclude an open set
+of arbitrarily small phase volume about the exceptional initial data. The
+boundary comparison, dominated convergence and the step argument after
+\eqref{eq:cosine} leave no further term of order $R^m$ from diffraction. This is
+a trace estimate at order $R^m$. It gives no assertion that diffracted waves
+vanish or that a third term is local. It also avoids assuming that a nonsimple
+vertex is a smooth change of coordinates of a simple orthant.
+
+\subsection{Matching mirrors and the planar case}
+
+For the other applications we use Wu and Peng
+\cite[Theorem~1.1 and Corollaries~11.1--11.2]{WP} with all five
+formal-optics inputs specified after their Theorem~1.1. These are
+the incidence dichotomy with the free product, the common-ray lemma,
+reversible transport of marked jets, freeness of nonalgebraic ends
+of reduced open words, and the formal path theorem, all from \cite{PW}.
+The dependence on these results concerns only the dynamics.
+
+By \cite[Corollary~11.1]{WP}, among countably many $C^{k(d)}$ local mirrors,
+incoming oriented lines returning to themselves by a nonempty finite transverse
+word with positive intervening lengths form a null set. At a point of agreement
+of a measurable wall piece and a comparison mirror with matching tangent, the
+reflection is identical. Extra intersections with the comparison mirror are
+irrelevant to that corollary.
+
+The area formula in Section~\ref{sec:rays} transfers its conclusion to the
+actual section. At all contacts of almost every ray we can use the assigned
+mirrors, by invariance of flux. This proves the required nullity.
+Theorem~\ref{thm:reflect} applies under \eqref{eq:pieces} for
+Dirichlet, and under \eqref{eq:jet} for Neumann. In dimension two
+the comparison pieces of Section~\ref{sec:jets} have exactly the
+regularity required by \cite[Corollary~11.2]{WP}.
+
+\subsection{Examples of the mean condition}\label{sec:examples}
+
+On a $C^{1,1}$ graph differentiability of the gradient almost
+everywhere gives \eqref{eq:jet}. For a convex graph use twice
+differentiability almost everywhere in the sense of Alexandrov.
+At such a point subtract the affine part and bound every subgradient
+component at $y$ by the two difference quotients with steps
+$\pm\eta |y| e_i$. The error relative to the linearized gradient is
+$O(\eta |y|)+o(|y|)/\eta$ for fixed $\eta>0$. Let $y\to0$ and
+then $\eta\downarrow0$. This gives even a uniform slope expansion.
+
+More generally, a pointwise quadratic expansion of the height in
+tangent coordinates, together with
+$\operatorname*{ess\,sup}_{0<|y|<s}|\nabla f(y)-Hy|/|y|\to0$,
+implies \eqref{eq:jet} in any fixed graph chart there. Indeed
+the horizontal change of variables is an invertible linear map
+plus a Lipschitz perturbation of vanishing Lipschitz constant.
+The chain rule transforms the slope by a smooth fractional linear
+map near its value at the center. Substitution of the two expansions
+gives the transformed Taylor polynomial and gradient. Thus no choice
+of a common tangent direction over a whole piece is required.
+
+There are useful integral sufficient conditions for \eqref{eq:jet}.
+For $m\ge3$ it suffices that $F$ be locally $W^{2,p}$ with
+$p=2m/(m+2)$, in addition to the Lipschitz assumption. For $m=1,2$
+it suffices that $\nabla F$ have locally bounded variation.
+Indeed, at almost every $u_0$ take $H_0$ to be the density of
+the distributional Hessian and subtract $H_0(u-u_0)$ from the
+gradient. On $B_s(u_0)$ the derivative of this residual has
+$L^p$ norm $o(s^{m/p})$ in the first case and total variation
+$o(s^m)$ in the second, by differentiation of functions and measures.
+Sobolev--Poincar\'e, respectively $BV$ Poincar\'e on a disk or
+the variation bound on an interval, gives a normalized $L^2$
+oscillation $o(s)$ about the mean. Telescoping dyadic means down
+to the Lebesgue value gives \eqref{eq:jet}. In particular the
+planar assertion includes nonconvex charts with slopes of bounded
+variation, also when these slopes are H\"older continuous of
+order less than one.
+
+\begin{example}[A dense set of corners]
+Enumerate the rationals in $(-1,1)$ without repetitions as $(a_j)_{j\ge1}$.
+Set
+\[
+ f(s)=\sum_{j\ge1}2^{-j}|s-a_j|,\qquad
+ \Omega=\{(s,z):-1<s<1,\ f(s)<z<3\}.
+\]
+This is a bounded convex Lipschitz table. Dominated convergence for
+the one-sided difference quotients gives a slope jump $2^{1-j}$
+at every $a_j$. No open subarc of the lower graph is smooth.
+The planar conclusion above gives both signs in \eqref{eq:law}.
+\end{example}
+
+\begin{example}[Quadratic mean without a uniform slope expansion]
+Let $C\subset[0,1]$ be a nowhere dense fat Cantor set containing
+both endpoints. In each complementary interval of length $l$ put
+a concentric interval of length $l^4/2$. Let $F$ be the integral
+of the indicator of the union of these smaller intervals.
+At $x\in C$ any smaller interval meeting $(x-s,x+s)$ comes from a
+gap of length at most $4s$. These disjoint gaps lie in $(x-5s,x+5s)$,
+so their smaller intervals have total length $O(s^4)$.
+Thus $F'(x)=0$ at interior points of $C$, and the left side of
+\eqref{eq:jet} with $H_0=0$ is $O(s^{3/2})$. Elsewhere $F$ is
+locally affine except at countably many points. Every neighborhood
+of a point of $C$ contains a slope-one interval. Consequently
+the essential uniform expansion fails on a positive-length set.
+One may close the graph by two vertical segments and a horizontal
+top. For this table the planar input above gives both ordinary laws.
+\end{example}
+
+\subsection{Focal pairs in a least period}
+
+For a finite word of comparison mirrors, write $X_i$ for the
+local graph coordinates of the $i$th contact as functions of the
+incoming oriented line, and $P_i$ for the physical wall point.
+A change of graph coordinates preserves the rank of the pair map.
+By Wu and Peng~\cite[Theorem~11.3]{WP}, assuming the formal path
+theorem~\cite[Theorem~B]{PW}, almost every regular periodic state
+on a wall satisfying \eqref{eq:pieces} has a \emph{focal pair} of comparison contacts. This means that
+there are two distinct collision indices $i\ne j$ in the least period with
+$\operatorname{rank}D(X_i,X_j)<2m$, allowing their wall points $P_i,P_j$ to coincide.
+
+Use the assigned comparison mirrors throughout the finite word.
+The measured trajectories give genuine returns for these mirrors,
+since position and normal agree at each actual contact. The cited
+theorem rules out positive measure with every pair of full rank
+on each of the countably many words. Thus in Theorem~\ref{thm:length}
+the period measure may be restricted to these focal returns. The
+rank refers to the $C^1$ comparison maps. No differentiability
+of the actual billiard map on a neighborhood is asserted.
+
+\begin{samepage}
+\begin{example}[Repeated visits]
+In the triangle $0<z<2-|x|$ there is a transverse orbit
+\[
+ (0,0)\longrightarrow(-1,1)\longrightarrow(0,0)
+       \longrightarrow(1,1)\longrightarrow(0,0).
+\]
+The two visits to the base in the least period have different outgoing
+directions. More generally, at a density point of a set where
+$P_i=P_j$, the two position differentials agree, so these very
+occurrences can witness the rank loss.
+\end{example}
+\end{samepage}
+
+\subsection{Physical sides and artificial cuts}
+
+Assume the formal path theorem \cite[Theorem~B]{PW}.
+Let a bounded open table be the disjoint union, up to a set of
+volume zero, of finitely many bounded Lipschitz open cells contained
+in it. Allow a closed subset of the actual boundary of $\mathcal H^m$ measure
+zero. At every other boundary point assume that locally the table occupies one
+or both sides of a smooth hypersurface, the surface itself being absent. Then
+\eqref{eq:law} holds for both boundary conditions with area counted
+once per occupied \emph{side}, in particular twice on a slit. This extension
+permits non-Lipschitz vertices admitting such a dissection. It does not include
+arbitrary inward rooms or zero-angle cusps.
+
+Use the quadratic form of the original open table throughout. Compactness
+follows by restriction to the finite direct sum of the cell $H^1$ spaces. The
+Nash bound follows by applying the corresponding inequality on each cell and
+adding, with a constant depending on the finite count. Line slicing and the
+return argument use the physical boundary with sides, since points of the
+omitted singular set have negligible projection. A periodic ray never reflects
+at an artificial cut. Each physical regular side is incident to exactly one cell
+almost everywhere. Indeed the finite union of cell closures covers the closure
+of the table. At almost all points of all cell walls the cells have tangent
+half-spaces in the blow-up. These half-spaces have disjoint interiors and cover
+the occupied sides up to null sets, by equality of the volume indicators almost
+everywhere. At a physical slit each adjacent connected local graph side of a
+cell lies on just one side of the slit. Thus on a physical wall the cell tangent
+planes agree with that wall at the good points.
+
+Use the global spectral projector but integrate its diagonal over the cells.
+Inside each cell the packet argument for \eqref{eq:dyadic} is valid with that
+cell's shifts and lengths, since the entire comparison wave stays inside the
+cell. In \eqref{eq:tangent} a blow-up on an artificial cut in the open table is
+free space, giving zero correction. On an actual smooth wall the limit is the
+corresponding half-space on the occupied side.
+
+For a slit the limit is the direct sum of two half-spaces. The minimizer proof
+is local on compact sets. For Neumann recovery on a slit take separate compactly
+supported smooth restrictions on the two sides of the dilated graph, which are
+admissible independently inside the chart and vanish before its edge. For
+Dirichlet the zero traces persist separately on both sides by local zero
+extension from each side in a fixed ball in the dilated chart. Weak limits and
+recovery then work as in Section~\ref{sec:layer}. Integration using each cell's
+vertical coordinates gives precisely one coefficient per physical side and none
+on the artificial interfaces. This proves \eqref{eq:remainder} and the cellwise
+form of \eqref{eq:collar}.
+
+Finally \eqref{eq:packet}--\eqref{eq:correction} use initial compact cutoffs
+inside cells and propagate through the open table. For \eqref{eq:dirtrace} one
+can avoid any assumption of a global transverse field here. Around each hit use
+a smooth local multiplier supported inside that smooth wall chart, pointing
+outwards on the side in question, with nonnegative outward component and
+strictly positive component on the smaller encounter patch. The integration by
+parts proof of \eqref{eq:dirtrace} then controls that patch. On a slit work
+separately on each side. The band projection is a finite sum of eigenfunctions,
+each locally regular up to a smooth side. For \eqref{eq:neumann} use the cell trace
+inequalities. Arrange the spatial cutoffs to meet the physical boundary only in
+these regular patches, restricting each beam there to its occupied side. This is
+allowed even on a slit because it is absent from the domain and the local cutoff
+vanishes before the edge. Away from the hit neighborhoods the open legs have
+positive clearance. This proves the same interior limits on each cell. Adding
+finitely many such counts proves \eqref{eq:law} with the stated multiplicities.
+No Dirichlet or Neumann condition has been imposed on the artificial interfaces.
+
+\begin{samepage}
+\begin{example}[A slit in a square]
+Compare the intact square $(0,\pi)^2$ with the same square cut
+along its open vertical diameter. There are $b=1$ and $b=2$
+rectangular components, respectively, of width $\pi/b$. The squared
+frequencies on each are $b^2n^2+k^2$. Counting the two axes and
+the origin gives
+\[
+ N_N(R)-N_D(R)=b\big(\lfloor R/b\rfloor+\lfloor R\rfloor+1\big).
+\]
+The coefficients of $R$ are $2$ and $3$, as predicted by multiplying
+the occupied lengths $4\pi$ and $6\pi$ by $c_1/2$. An artificial
+subdivision of the intact square leaves its coefficient equal to $2$.
+\end{example}
+\end{samepage}
+
+\section{A boundary integral criterion}\label{sec:resolvent}
+
+We prove Theorem~\ref{thm:boundary} using only
+Theorem~\ref{thm:collar} and its consequence \eqref{eq:windows}.
+The criterion uses the full oriented surface measure $(\sigma,\nu\sigma)$ at fixed
+imaginary part of the \emph{frequency}. It involves solving complex boundary
+integral equations. In particular it uses more information than the existence or
+size of the Minkowski content.
+
+Use a complex squared frequency $z$ with $\operatorname{Im}z>0$, free kernel
+$\Phi_z$ of $(-\Delta-z)^{-1}$, and single and double layers
+\[
+ \begin{aligned}
+ S_z a(x)&=\int_{\partial\Omega}\Phi_z(x-y)a(y)\,d\sigma(y),\\
+ D_z b(x)&=\int_{\partial\Omega}\partial_{\nu_y}\Phi_z(x-y)b(y)\,d\sigma(y).
+ \end{aligned}
+\]
+
+Use interior traces $\gamma$ and $\partial_\nu^-$, the latter in the weak
+conormal sense. Put $B=\gamma$ or $\partial_\nu^-$ according to the boundary
+condition. Use bilinear duality without conjugation in the following formula.
+For $p_\xi(y)=e^{i\xi\cdot y}$ set
+\begin{equation}\label{eq:layers}
+ \begin{aligned}
+ F_\xi(z)&=\frac{p_\xi+D_z(\gamma p_\xi)-S_z(\partial_\nu p_\xi)}
+                    {|\xi|^2-z},\\
+ K_B(z,\xi)&=\big\langle (B S_z)^{-1} B F_\xi(z),\ \gamma F_{-\xi}(z)\big\rangle .
+ \end{aligned}
+\end{equation}
+
+Only the two interior boundary values of the expression for $F_\xi$ are used.
+These are taken from the plane wave and layer potentials, with the interior side
+fixed by the oriented measure. No interior spectral input is required.
+
+For a positive integer $n$ with $2n+2>d$ the test is
+\begin{equation}\label{eq:test}
+ \boxed{\displaystyle
+ \lim_{R\to\infty} R^{n-m}
+  \int_{\R^d}
+     \operatorname{Im}\left[
+       \left.\partial_z^{\,n-1}K_B(z,\xi)\right|_{z=(R+i)^2}\right]
+                         \frac{d\xi}{(2\pi)^d}=0 .}
+\end{equation}
+In particular $n=\lfloor d/2\rfloor$ works. For $2n>d$ one may
+also omit $\operatorname{Im}$ and require the complex limit to
+vanish. In each formulation the indicated operation on the integrand
+precedes integration. Only the resulting integral is asserted to
+converge absolutely.
+
+\subsection{Well-posedness of the boundary equation}
+
+The trace $\gamma:H^1\to H^{1/2}$ on a Lipschitz graph has a bounded right
+inverse. The single layer is the free resolvent applied to the boundary
+distribution $\gamma^* a$, $a\in H^{-1/2}$. It maps into $H^1(\R^d)$ since the
+free resolvent maps $H^{-1}$ to $H^1$. The trace $\gamma S_z$ is bijective onto
+$H^{1/2}$. Indeed solve the interior and exterior Dirichlet problems with the
+same prescribed trace, with $H^1$ on the entire exterior including bounded
+components.
+
+After a trace lift these problems are coercive upon a complex
+rotation of the form, since the rays $1,-z$ have angle less than
+$\pi$. This argument is at fixed $z$. Gluing gives a global $H^1$ function whose
+source is the flux jump in $H^{-1/2}$. Uniqueness of the full-space solution
+identifies the single layer. Zero trace conversely gives zero solutions and then
+zero density.
+
+The interior Dirichlet-to-Neumann map is bijective from $H^{1/2}$ to $H^{-1/2}$
+by the same rotated variational argument for both boundary problems. Thus $B
+S_z$ is also invertible for Neumann. The operators are analytic locally in $z$
+by the resolvent identity and inversion. The identity below for $F_\xi$
+justifies the indicated traces even for the double-layer expression on a
+nonsmooth chart.
+
+\subsection{The trace identity}
+
+Write $J$ for extension by zero from $\Omega$ and $R_0(z)$ for the free
+resolvent. Green's identity applied to the plane wave gives in $\Omega$
+\[
+ F_\xi=J^*R_0(z)J p_\xi .
+\]
+Indeed $R_0(z)J(-\Delta-z)p_\xi$ inside equals $p_\xi+D_z(\gamma
+p_\xi)-S_z(\partial_\nu p_\xi)$. This follows also by differentiating the zero
+extension distributionally. Subtract the single layer with density
+$(BS_z)^{-1}BF_\xi$ to impose the homogeneous boundary condition. Symmetry of
+the free kernel without conjugation gives
+\[
+ \int_\Omega p_{-\xi}\big[(A-z)^{-1}-J^*R_0(z)J\big]p_\xi\,dx
+ =-K_B(z,\xi).
+\]
+Differentiate $n-1$ times and divide by $(n-1)!$. Taking the
+imaginary part of this diagonal is the same as replacing each
+operator $T$ by $(T-T^*)/(2i)$, since $p_{-\xi}=\overline{p_\xi}$.
+For fixed $z$ the scalar multiplier
+$\operatorname{Im}(k^2-z)^{-n}$ decays as $O_z(k^{-2n-2})$.
+The resulting two operators are trace class when $2n+2>d$.
+For the first use \eqref{eq:remainder}. For the compressed free
+operator factor its integrable symbol into two square-integrable
+factors, each giving a Hilbert--Schmidt operator after spatial
+restriction on one side. The same proof applies to the complex multiplier if $2n>d$.
+
+For any trace class operator on the domain, integrating its plane-wave
+diagonal with $d\xi/(2\pi)^d$ gives its trace, absolutely, by singular
+value expansion, Plancherel and Cauchy--Schwarz. Thus \eqref{eq:test}
+is equivalent to
+\begin{equation}\label{eq:trace}
+ R^{n-m}\int_0^\infty \operatorname{Im}\big[(k^2-(R+i)^2)^{-n}\big]
+       [dN(k)-\kappa_d|\Omega| k^m\,dk]\longrightarrow0 .
+\end{equation}
+The complex version has the same identity without the imaginary part.
+
+\subsection{Why one limit suffices}
+
+Define the signed measures
+\[
+ \nu_R(ds)=R^{-m}\big[dN(R+s)-\kappa_d|\Omega|(R+s)^m\ind_{s\ge-R}\,ds\big].
+\]
+They have uniformly polynomially bounded unit-interval variations by
+\eqref{eq:remainder}. Every vague limit $\nu$ is translation bounded, since on
+each fixed interval of length one the limiting bound is independent of its
+center. Also the absolute value of its signed mass on any bounded interval with
+atom-free endpoints is bounded by a common constant, by subtraction of
+\eqref{eq:remainder} at the two ends.
+
+For the real test put $p=n+1$ and
+\[
+ H_R(s)=\operatorname{Im}\big[(s(2+s/R)+1/R-2i)^{-n}\big],
+ \qquad s\ge-R .
+\]
+For the complex test take $p=n$ and omit the imaginary part.
+Then \eqref{eq:trace} reads $\int H_R\,d\nu_R\to0$.
+We need uniform tails even when the order of differentiation is
+small. With $s_+=\max(s,0)$, for $j=0,1$,
+\[
+ |H_R^{(j)}(s)|\le C(1+|s|)^{-p-j}(1+s_+/R)^{-p}.
+\]
+Indeed the modulus of the denominator before taking powers is
+comparable to $(1+|s|)(1+s_+/R)$ and its derivative is
+$O(1+s_+/R)$. Its imaginary part is constant, which gives one
+extra inverse power for the real test, also after differentiation.
+By \eqref{eq:remainder},
+\[
+ |\nu_R((-\infty,s])|\le C(1+s_+/R)^m .
+\]
+Integrating by parts, the tails $|s|>K\ge1$ are bounded by
+$C K^{-p+\max(m-p,0)}$. This tends to zero since $2p>d$.
+For fixed $a$, changing variables gives the exact identity
+\[
+ \int H_{R+a}(u)\,d\nu_{R+a}(u)
+  =(1+a/R)^{-m}\int H_{R+a}(s-a)\,d\nu_R(s).
+\]
+The same tail estimates apply to the shifted kernel for $R$ large,
+with constants depending on $a$.
+
+Under \eqref{eq:law}, Lemma~\ref{lem:windows} gives $\nu_R\to0$,
+proving necessity by smooth truncation. Conversely take a vague
+subsequential limit $\nu$ and use the real test at every $R+a$.
+Taking the imaginary part first also proves this implication for
+the complex test. Local uniform convergence and the tail estimate give
+\[
+ \int \operatorname{Im}\big[(s-a-i)^{-n}\big]\,d\nu(s)=0
+                              \qquad (a\in\R).
+\]
+The convolution kernel $\operatorname{Im}[(-u-i)^{-n}]$ has
+a Fourier transform nonzero on both open half-lines. Indeed
+$(-u-i)^{-n}=i^n(1-iu)^{-n}$ has transform
+$2\pi i^n\ind_{t>0}t^{n-1}e^{-t}/(n-1)!$ by the Laplace integral,
+and the conjugate has reflected support. This computation holds
+distributionally also for $n=1$. The imaginary part is integrable.
+Testing against Schwartz functions with Fourier support compactly
+inside either half-line permits division by the smooth multiplier
+there. Fubini follows from translation boundedness and the integrable
+kernel. Hence $\widehat\nu$ is supported at zero. Such a distribution
+is a finite sum of derivatives of the delta distribution, so $\nu$
+has polynomial density. It is constant by translation boundedness
+and zero by the bound on signed interval masses. All subsequential
+limits vanish. Lemma~\ref{lem:windows} proves \eqref{eq:law} and
+completes Theorem~\ref{thm:boundary}.\hfill\qedsymbol
+
+\section{Primitive lengths and the periodic contribution}\label{sec:length}
+
+We now prove Theorem~\ref{thm:length}. Assume \eqref{eq:pieces} for
+Dirichlet or \eqref{eq:jet} almost everywhere for Neumann, allowing
+periodic sets of positive measure. Let $Z=(x,v)$, $dZ=dx\,dv$ and let
+$\Pi$ be the regular periodic subset of the unit interior phase space. Its least
+positive return time $T(Z)>0$ is measurable by the section construction, taking
+the first return in the countable list of iterates. By suspension $\mathcal P$
+is exactly the pushforward of $\ind_\Pi\,dZ$ by $T$. Also
+\begin{equation}\label{eq:invtime}
+ \int_\Pi T(Z)^{-1}\,dZ\le\int L(x,v)^{-1}\,dZ<\infty,
+\end{equation}
+since a full period covers both parts of the initial free chord.
+
+\subsection{Linear return at density points}
+
+For almost every $Z\in\Pi$ the transverse linear return computed
+on the assigned comparison surfaces is the identity. This assertion
+does not require continuity of the actual first-hit map.
+
+Fix the number of hits and the ordered list of comparison pieces
+in a primitive circuit. At each marked contact use the implicit
+function theorem on its $C^2$ comparison surface. On incoming
+oriented lines this gives a $C^1$ branch of the reflected line,
+regardless of any extra intersections with that surface. In the
+space of lines and marked points, these neighborhoods cover the
+transverse words, so a countable collection suffices. For actual
+rays assigned to such a branch the directions are exactly the
+ones obtained by this construction. Their return lines therefore
+belong to the fixed set of the composed branch.
+
+The derivative of a $C^1$ map at almost every point of its fixed
+set is the identity, since a nonzero linear term in the displacement
+excludes a cone at a density point. The null exceptional sets lift
+to null interior sets by line coordinates and distance along the
+line. The countable union over all branches and all finite words
+is still null. This argument concerns only the comparison branch,
+whose linearization is precisely the one used by the beams.
+
+Use transverse displacement and transverse angular variation coordinates $(Y,V)$
+on the plane normal to the central line. A free flight of length $l$ acts by
+$(Y+lV,V)$. At a reflection with notation \eqref{eq:bounce}, write $u$ for the
+variation of contact coordinates. Then
+\[
+ Y_\pm=L_\pm u,\qquad L_+^T V_+=L_-^T V_- -2qHu .
+\]
+Indeed projection removes variation of the hitting time, and differentiation of
+equality of the tangential components at the graph gives the second equation.
+The matrix $O=L_+ L_-^{-1}$ is orthogonal since $L_\pm^T L_\pm=I-pp^T$. The
+complex graph $V=MY$ is carried by exactly the laws \eqref{eq:train} and
+\eqref{eq:bounce}.
+
+Use the same transverse frame at the end as at the start.
+Transport a \emph{unit} initial amplitude to define the amplitude
+ratio $\omega(Z)$ even where the auxiliary cutoff $b(x)$ vanishes. Identity of
+the real linear return implies $M_{\rm end}=M_{\rm start}$ and the product of
+the matrices acting on $Y$ along this complex graph is the identity. For each
+free leg these matrices are $I+lM$ and the squared amplitude ratio is
+$\det(I+lM)^{-1}$ by \eqref{eq:train}, differentiating the determinant along the
+leg. At reflection the matrix is $O$ and the squared ratio is one.
+Multiplicativity of the determinant gives
+\[
+ \prod_{\text{flights}}\det(I+lM)\prod_{\text{reflections}}\det O=1 .
+\]
+Consequently the total amplitude ratio satisfies
+\[
+ \omega(Z)^2=\prod_{\text{reflections}}\det O\in\{1,-1\}.
+\]
+Use the continuous amplitude evolution, including the sign in \eqref{eq:bounce},
+to fix the root. This is measurable by finite composition, with frames chosen in
+countably many charts. A full repetition starts with the same $M$, so the ratio
+for $j$ circuits is $\omega^j$. This argument needs neither a choice of global
+frame nor any assertion about the dimension of the set of primitive times.
+
+\subsection{The window formula}
+
+For any Schwartz function $g$ with compactly supported smooth Fourier transform we claim
+\begin{equation}\label{eq:repetitions}
+ \begin{aligned}
+ R^{-m}\int g(k-R)dN(k)
+ ={}& \kappa_d|\Omega|\int g(s)\,ds\\
+ &+(2\pi)^{-d}\int_\Pi\sum_{j\in\Z\setminus\{0\}}
+    \omega(Z)^j e^{iRjT(Z)}\widehat g(-jT(Z))\,dZ +o(1).
+ \end{aligned}
+\end{equation}
+We start with an interior cutoff $b$ and the measures of
+Section~\ref{sec:rays} at a fixed periodic density point $Z$. Along any sequence
+choose a subsequence on which $e^{iRT(Z)}\to u$ and the measures in
+\eqref{eq:localmass} converge vaguely. Their limiting Fourier transform vanishes
+away from the integer multiples of $T$ by the proof of \eqref{eq:nonreturn},
+which needs only nonreturn at the observed time.
+
+Near $jT$, $j>0$, use an auxiliary test $f$ with sufficiently short Fourier
+support and the train for $F_h=r^{-1/2}f(P-R)\psi$. Put $t=jT+l$ for small $l$.
+The final free leg in \eqref{eq:train} uses arclength $jT+s$ over the original
+coordinate $s$. It therefore has the original transverse profile at $s$,
+multiplied by $\omega^j$, time envelope $\widehat f(l-s)$, and additional
+carrier phase $e^{-ilR}$. After removing the envelope, the squared transverse
+norm is
+constant in $s$ by \eqref{eq:train}, or by unitarity of the transverse free
+Schr\"odinger evolution. At $s=0$ it is $(2\pi)^{-d-1} C_0|b(x)|^2$ by
+transverse Plancherel. Pairing with the initial train and multiplying by
+$e^{itR}$ therefore gives
+\[
+ \widehat{|f|^2\mu_h}(jT+l)
+ = e^{iRjT}\omega^j (2\pi)^{-d}C_0 |b(x)|^2\,
+                        \widehat{|f|^2}(l)+o(1).
+\]
+The longitudinal integral contributes $2\pi\widehat{|f|^2}(l)$ by Parseval. The
+error is justified by \eqref{eq:initial}--\eqref{eq:correction} exactly as in
+the pairing proof. Use conjugation at negative times and the short-time
+calculation preceding \eqref{eq:localmass} at zero. Let $f(s)=f_0(\eta s)$,
+$f_0(0)=1$, and then $\eta\downarrow0$. On the chosen subsequence the limiting
+Fourier transform near $jT$ is a delta of mass $2\pi (u\omega)^j(2\pi)^{-d} C_0
+|b(x)|^2$. The neighborhood can be fixed for all sufficiently small $\eta$. This
+proves the pointwise expansion against $g$ with $e^{iRT}$ retained, since every
+subsequence admits the foregoing extraction. In other words, at this $Z$ the
+difference between the packet
+test and its finite oscillating sum tends to zero. This allows
+integration without a common subsequence for distinct rays.
+
+Integrate as in Section~\ref{sec:rays}, using \eqref{eq:localmass} and
+\eqref{eq:invtime}. For Fourier support in $[-K,K]$ at most $2K/T$ nonzero
+repetition terms occur. This yields \eqref{eq:repetitions} first with the weight
+$b^2$ on both the volume and the integral over $\Pi$, and $N_b$ in place of $N$.
+
+To remove this weight use $b=\beta(\delta/a)$. Integration by parts against $g$
+and the definition of $E(a)$ show that the normalized window integral in the
+omitted collar differs from its free volume contribution in limsup by at most
+$E(a)\int|g'|$. In detail, subtract the volume and boundary polynomials in the
+collar count before integration by parts. The derivative of the boundary
+polynomial contributes $O_g(1/R)$ after normalization. The remaining normalized
+error is dominated by a polynomial in the translated variable by
+\eqref{eq:remainder} and the fixed-cutoff interior bound in
+Section~\ref{sec:chords}. Its pointwise limsup is at most $E(a)$. Now use
+\eqref{eq:collar} and dominated convergence in \eqref{eq:invtime}. This proves
+\eqref{eq:repetitions}.
+
+\subsection{Isolating the positive repetitions}
+
+Call a finite measure Rajchman if its Fourier transform tends to zero at
+infinity. Split $\mathcal P$ into four positive measures $M_\omega$ by
+restricting the pushforward to the four phases. Define on $(0,\infty)$
+\[
+ S=\sum_{\omega^4=1}\sum_{j\ge1}\omega^j (D_j)_* M_\omega,\qquad D_j(s)=js .
+\]
+This is a locally finite complex measure. On $(0,K]$ the sum
+of the variations is at most $K\int_\Pi T^{-1}\,dZ$ by \eqref{eq:invtime}. By
+\eqref{eq:windows} and \eqref{eq:repetitions}, if \eqref{eq:law} holds then
+$\int e^{iRt}\varphi(t)\,dS(t)\to0$ for each smooth compactly supported
+$\varphi$ in $(0,\infty)$, by selecting $\widehat g(-t)=\varphi(t)$ supported on
+that side.
+
+Cancellation can persist for many repetitions. Put unit mass at
+length one for each fourth root, and put mass $4\cdot2^k$ with
+phase $-1$ at length $4\cdot2^k$, $0\le k<p$. Then $S$ vanishes
+on $(0,4\cdot2^p)$ and has mass $4\cdot2^p$ at the right endpoint.
+In fact the four initial masses contribute four at multiples of
+four and zero elsewhere. Each added mass cancels the first remaining
+multiple and doubles the contribution on the next sublattice.
+The infinite construction would have infinite primitive mass.
+
+\begin{lemma}[Localization of Fourier decay]\label{lem:decay}
+Let $\mu$ be a finite complex measure on $\R$ such that
+$F_\mu(R)=\int e^{iRt}\,d\mu(t)\to0$ as $R\to+\infty$. If $\lambda$
+is a finite complex measure with $\lambda\ll|\mu|$, then
+$F_\lambda(R)\to0$ as $R\to+\infty$. In particular $|\mu|$ is
+Rajchman.
+\end{lemma}
+\begin{proof}
+By polar decomposition write $d\lambda=f\,d\mu$ with
+$f\in L^1(|\mu|)$. For $\chi\in C_c^\infty(\R)$, inversion gives
+\[
+ F_{\chi\mu}(R)=(2\pi)^{-1}\int_{\R}\widehat\chi(u)F_\mu(R+u)\,du
+                  \longrightarrow0
+\]
+by dominated convergence. Such $\chi$ are dense in $L^1(|\mu|)$
+by regularity and smooth approximation. The error in the transform
+is bounded uniformly by $\|f-\chi\|_{L^1(|\mu|)}$. Take
+$\lambda=|\mu|$ and use reality for the negative half-line.
+
+\end{proof}
+
+For the locally finite $S$ start with the tested finite measure
+$\varphi S$ from the positive repetitions. On a compact subinterval
+of $(0,\infty)$ choose $\varphi=1$ there. Lemma~\ref{lem:decay}
+gives decay for the restriction and its variation. By \eqref{eq:invtime} we may
+let the lower endpoint tend to zero in total variation. Thus
+$S|_{(0,K]}$ is Rajchman for every finite $K$.
+
+\subsection{Eliminating cancellation between phases}
+
+Following the rational dilation argument in \cite{Mag}, form a
+finite positive measure $\rho_*$ by adding all positive rational
+dilates of $|S|\big|_{(0,k]}$, $k\ge1$, with strictly positive
+weights chosen to make the sum finite. It is Rajchman by the
+preceding lemma, dilation and convergence in total variation.
+
+We claim $\mathcal P\ll\rho_*$. If a $\rho_*$-null set has positive
+$\mathcal P$-mass, take its union $E$ under all positive rational
+dilations. Then $|S|(E)=0$ by construction, and $js\in E$ exactly
+when $s\in E$. Hence for $a>0$,
+\[
+ 0=\int_E e^{-at}\,dS(t)
+  =\sum_{\omega^4=1}\int_E
+           \frac{\omega e^{-as}}{1-\omega e^{-as}}\,dM_\omega(s).
+\]
+The sum of absolute values before summation of the geometric
+series is integrable by $(e^{as}-1)^{-1}\le1/(as)$ and
+\eqref{eq:invtime}. The term for $\omega=1$ increases to infinity
+as $a\downarrow0$ if $M_1(E)>0$. The other three integrands are
+uniformly bounded. Thus $M_1(E)=0$. Taking real parts now gives
+$-\tfrac12\sum_{\omega\ne1}M_\omega(E)=0$, since
+$\operatorname{Re}(\omega/(1-\omega))=-1/2$ for each nontrivial
+root. This contradicts $\mathcal P(E)>0$ and proves the claim.
+Lemma~\ref{lem:decay} gives decay of $\mathcal P$.
+
+Conversely, if $\mathcal P$ is Rajchman so are its phase restrictions. For each
+fixed nonzero $j$ the corresponding term of \eqref{eq:repetitions} tends to zero
+by heredity and dilation. For a test supported on the Fourier side in $[-K,K]$,
+the tail
+$|j|>J$ is bounded in absolute value, up to a fixed constant, by
+$K\|\widehat g\|_\infty\int_{\Pi\cap\{T\le K/J\}} T^{-1}\,dZ$.
+This tends to zero uniformly in $R$ by \eqref{eq:invtime}. This proves
+\eqref{eq:windows} first on the indicated Fourier tests, then on Schwartz
+functions by Fourier cutoff and the polynomial local bounds from
+\eqref{eq:remainder}.
+
+The two reflection signs may give different phases, but the resulting
+condition concerns the same $\mathcal P$. This proves
+Theorem~\ref{thm:length}.\hfill\qedsymbol
+
+\section{Limits of the reflection argument}\label{sec:limits}
+
+\subsection{A slope with no approximate derivative}
+
+For $0<\alpha<1$ take $b_j=2^{j!}$ for $j\ge2$ and
+\[
+ g(x)=\sum_{j\ge2} b_j^{-\alpha}\cos(2\pi b_jx),\qquad
+ f(x)=\int_0^x g(u)\,du .
+\]
+Splitting at $b_j|s|=1$ and using geometric sums bounds $|g(x+s)-g(x)|$ by
+$C_\alpha |s|^\alpha$. At scale $1/b_n$ the variation of all lower frequencies
+is bounded by $C_\alpha b_{n-1}^{1-\alpha}/b_n=o(b_n^{-\alpha})$, and the higher
+tail is $O_\alpha(b_{n+1}^{-\alpha})=o(b_n^{-\alpha})$. In every interval
+$0<s<1/b_n$, on a subset of relative length at least $1/3$, the $n$th cosine
+differs from its value at $x$ by at least $1/2$ (use the opposite sign half of
+the range with magnitude at least $1/2$). Thus on these subsets
+\[
+ |g(x+s)-g(x)|/s\ge b_n^{1-\alpha}/4
+\]
+for all large $n$. No finite approximate derivative exists at any $x$.
+
+A compactly supported smooth cutoff equal to one on a smaller interval and a
+small vertical scaling insert this graph into a straight portion of a smooth
+bounded table. On the smaller interval no countable family of $C^2$ graphs can
+match the tangent almost everywhere, by density points. Reflection of a fixed
+transverse direction recovers the normal smoothly from the nonzero difference of
+directions, so there is also no approximate differential of that reflected
+direction there. This is an explicit $C^{1,\alpha}$ obstruction to the jet
+argument. It does not disprove \eqref{eq:law} or periodic nullity.
+
+\subsection{Failure of matching by a fixed pair of quadratic beams}
+
+There is a stronger failure at every point of this arc. Take any fixed
+transverse incident direction and its specular outgoing direction, and use two
+nonzero beams of type \eqref{eq:train}, with any fixed complex quadratic
+transverse matrices of positive imaginary part and nonzero envelopes at the
+encounter. For a sequence of wavelengths the two traces become asymptotically
+orthogonal. Consequently no choice of those matrices cancels the Dirichlet
+boundary values in $L^2$, or even the leading $h$-scaled Neumann traces. This
+shows that the almost-everywhere two-beam matching used here has a sharp
+H\"older endpoint at $C^{1,1}$.
+
+Fix the horizontal coordinate $x$ of the hit and use $r=1/b_n$,
+$h=r^2$, $s=rY$. Suppress the fixed vertical scaling. With
+$\theta_n=2\pi b_n x$ modulo $2\pi$ and $A_n=b_n^{1-\alpha}$, uniformly
+on bounded $Y$ intervals,
+\[
+ \frac{f(x+rY)-f(x)-rYg(x)}{h}
+ =A_n\left(\frac{\sin(\theta_n+2\pi Y)-\sin\theta_n}{2\pi}
+               -Y\cos\theta_n\right)+E_n(Y)+o(1).
+\]
+Here the last term, bounded by $C_K b_n b_{n+1}^{-\alpha}$ on $|Y|\le K$, is the
+higher tail. The lower frequencies give $\|E_n\|_{C^2([-K,K])}\le C_K
+b_{n-1}^{1-\alpha}=o(A_n)$ by two differentiations and vanishing of the value
+and derivative at zero.
+
+The velocities differ by a nonzero normal, so the tangent displacement
+cancels. Up to a constant phase, the longitudinal phase difference in
+the trace inner product is a nonzero multiple of the displayed quotient.
+By transversality each transverse coordinate divided by $r$ converges
+locally uniformly to a nonzero linear function of $Y$. The remaining
+factors, including the complex quadratics, converge on compact sets with
+integrable Gaussian tails. This also holds for the scaled derivatives
+since the normal is continuous and the leading normal factors are nonzero.
+These bounds persist on a short fixed time interval about the hit.
+
+From any subsequence extract a further one with $\theta_n\to\theta$. The
+derivative of the parenthesized expression tends to $\cos(\theta+2\pi
+Y)-\cos\theta$, with only finitely many zeros on $[-K,K]$. Off arbitrarily small
+neighborhoods of these zeros the derivative of the full phase after removing the
+uniform $o(1)$ has magnitude $\gtrsim A_n$ and its second derivative is
+$O(A_n)$. Approximate the limiting amplitude in $L^1$ by smooth functions and
+integrate by parts on the remaining intervals. The cross term tends to zero
+there. Removing the exceptional neighborhoods and then the tails proves the
+assertion, whereas the two squared norms have positive limits. A constant
+relative phase cannot repair this loss of overlap. The construction concerns the
+trace of the proposed approximate solution, without a claim about the entire
+reflected wave.
+
+\subsection{A repeated linear return}
+
+In $d\ge3$, $C^{1,1}$ supplies \eqref{eq:jet}, but the question
+of focal returns remains. The simplest warning about using the
+linearized map alone comes from two facing circular arcs in the plane,
+each of radius one and separated by one along their common normal. The paraxial flight and reflection
+matrices in unfolded coordinates are
+\[
+ P_1=\begin{pmatrix}1&1\\0&1\end{pmatrix},\qquad
+ K=\begin{pmatrix}1&0\\-2&1\end{pmatrix}.
+\]
+Then $(KP_1)^2=-I$ and $(KP_1)^4=I$. This repeated return is compatible with
+a null periodic set. For the obstruction to commuting arbitrary measured second
+derivatives see \cite[Remark~11.5]{WP}.
+
+\subsection{Why averaging can lose a surface term}
+
+Consider the abstract staircase $N_*(k)=\lfloor k\rfloor^2$.
+Its normalized discrepancy $(N_*(k)-k^2+k)/k$ equals one at the
+positive integers. Nevertheless,
+\[
+ \int_0^{n^2}N_*(\sqrt u)\,du
+ =\sum_{j=0}^{n-1}j^2(2j+1)=\frac{n^4}{2}-\frac{2n^3}{3}+\frac{n}{6}.
+\]
+For $k=n+\theta$, $0\le\theta<1$, the extra area
+$n^2(2n\theta+\theta^2)$ gives the first two integrated terms up to
+$O(k^2)$, although the pointwise two-term law fails. No realization
+by a Euclidean domain is asserted.
+
+\paragraph{Scope of the accompanying checks.}
+The companion script checks examples over $\mathbb Q$ and $\mathbb Q(i)$
+of the chart margins, packet scales, transport and reflection matrices,
+the Neumann correction sign and cancellation of repetitions. It tests
+finite models of the Robin comparison and layer subtraction, as well
+as slit counts, the staircase sum and selected lacunary scales. The
+trace estimates, propagation, variational arguments, limits and
+measure arguments are analytic.
+The dynamical and tensor-power theorems enter only the indicated
+applications.
+
+\paragraph{Author contributions and use of AI.}
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed the manuscript, and take full responsibility for its content. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript preparation and editing.
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{RWY}
+\raggedright
+\fontsize{9}{10.65}\selectfont
+\setlength{\itemsep}{2.2pt}
+
+\bibitem[B]{Baur}
+M.~Baur, \emph{Exact Weyl formula for rectifiable Jordan domains},
+preprint (2026), \arXiv{2612.01944}.
+
+\bibitem[FL]{FL}
+R.~L.~Frank and S.~Larson,
+\emph{Riesz means asymptotics for Dirichlet and Neumann Laplacians on
+Lipschitz domains}, Invent. Math. \textbf{241} (2025), no.~3,
+999--1079. \DOI{10.1007/s00222-025-01352-x}.
+
+\bibitem[G1]{G1}
+D.~Goel, \emph{Each Lipschitz drum obeys P\'olya's (1954) conjecture
+at high enough frequencies, and one index threshold serves all convex
+3D bodies}, preprint (2026). \DOI{10.5281/zenodo.25655099}.
+
+\bibitem[G2]{G2}
+D.~Goel, \emph{Finite perimeter suffices for P\'olya's (1954) drum
+conjecture at high enough frequencies, and stacks of convex slices
+need not even that}, preprint (2026). \DOI{10.5281/zenodo.25661215}.
+
+\bibitem[HHZ]{HHZ}
+H.~Hu, L.-H.~Huang and W.~Zou,
+\emph{Ivrii's conjecture and the two-term Weyl law in the plane},
+preprint (2026), \arXiv{2612.30032}.
+
+\bibitem[I80]{I80}
+V.~Ya.~Ivrii, \emph{Second term of the spectral asymptotic expansion
+of the Laplace--Beltrami operator on manifolds with boundary},
+Funct. Anal. Appl. \textbf{14} (1980), no.~2, 98--106.
+\DOI{10.1007/BF01086550}.
+
+\bibitem[I03]{I03}
+V.~Ivrii, \emph{Sharp spectral asymptotics for operators with irregular
+coefficients. II. Domains with boundaries and degenerations},
+Comm. Partial Differential Equations \textbf{28} (2003), nos.~1--2,
+103--128. \DOI{10.1081/PDE-120019376}.
+
+\bibitem[Iv]{Iv}
+V.~Ivrii, \emph{Microlocal Analysis, Sharp Spectral Asymptotics and
+Applications}, Vols.~I and II, Springer, Cham, 2019.
+Numbering follows the
+\href{https://www.math.utoronto.ca/ivrii/Victor_Ivrii_Microlocal_Analysis\%2C_Sharp_Spectral_Asymptotics_and_Applications.pdf}{author's online text}
+of July 9, 2023, \S\S7.5 and 11.2.4.
+
+\bibitem[JL]{JL}
+R.~Jiang and F.~Lin, \emph{P\'olya's conjecture up to $\epsilon$-loss
+and quantitative estimates for the remainder of Weyl's law},
+preprint (2025), \arXiv{2507.04307}.
+
+\bibitem[LF]{LF}
+S.~Larson and R.~L.~Frank, \emph{Spectral asymptotics for Robin
+Laplacians on Lipschitz sets}, Funct. Anal. Appl. \textbf{59}
+(2025), no.~3, 277--296. \DOI{10.1134/S1234567825030061}.
+Numbering as in the \href{https://arxiv.org/pdf/2410.22238}{preprint}.
+
+\bibitem[NS]{NS}
+Yu.~Netrusov and Yu.~Safarov, \emph{Weyl asymptotic formula for the
+Laplacian on domains with rough boundaries}, Comm. Math. Phys.
+\textbf{253} (2005), no.~2, 481--509.
+\DOI{10.1007/s00220-004-1158-8}.
+
+\bibitem[PW]{PW}
+Q.~Peng and P.~Wu, \emph{Finite-order nondegeneracy and measure-zero
+periodic trajectories for smooth Euclidean billiards}, preprint (2026).
+\DOI{10.5281/zenodo.25514663}.
+
+\bibitem[PWQ]{PQ}
+Q.~Peng and P.~Wu, \emph{Quantitative two-term Weyl laws on smooth
+bounded Euclidean domains}, preprint (2026).
+\DOI{10.5281/zenodo.25414602}.
+
+\bibitem[P1]{PD}
+M.~Perreault, \emph{Unconditional Dirichlet tensor-power P\'olya
+inequalities and the asymptotic spectrum of spectral measures},
+preprint (2026). \DOI{10.5281/zenodo.25662507}.
+
+\bibitem[P2]{PN}
+M.~Perreault, \emph{Unconditional Neumann tensor-power P\'olya
+inequalities for smooth domains}, preprint (2026).
+\DOI{10.5281/zenodo.25666610}.
+
+\bibitem[R]{Roz}
+G.~Rozenblum, \emph{Weyl asymptotics for Poincar\'e--Steklov
+eigenvalues in a domain with Lipschitz boundary}, J. Spectr. Theory
+\textbf{13} (2023), no.~3, 755--804. \DOI{10.4171/JST/477}.
+
+\bibitem[RWY]{RWY}
+Z.~Rudnick, I.~Wigman and N.~Yesha, \emph{Differences between Robin
+and Neumann eigenvalues}, Comm. Math. Phys. \textbf{388} (2021),
+no.~3, 1603--1635. \DOI{10.1007/s00220-021-04248-y}.
+
+\bibitem[S]{S}
+Yu.~G.~Safarov, \emph{Exact asymptotics of the spectrum of a boundary
+value problem, and periodic billiards}, Math. USSR-Izv.
+\textbf{33} (1989), no.~3, 553--573.
+\DOI{10.1070/IM1989v033n03ABEH000856}.
+
+\bibitem[SF]{SF}
+Yu.~G.~Safarov and N.~D.~Filonov,
+\emph{Asymptotic estimates of the difference between the Dirichlet
+and Neumann counting functions}, Funct. Anal. Appl. \textbf{44}
+(2010), no.~4, 286--294. \DOI{10.1007/s10688-010-0039-5}.
+
+\bibitem[TW]{TW}
+Q.~Tang and Z.~Wang, \emph{Strict Dirichlet P\'olya inequality for
+simply connected planar domains}, preprint (2026), \arXiv{2610.13139}.
+
+\bibitem[V]{V}
+D.~G.~Vasil'ev, \emph{Two-term asymptotics of the spectrum of a
+boundary value problem in the case of a piecewise smooth boundary},
+Soviet Math. Dokl. \textbf{33} (1986), no.~1, 227--230.
+\href{https://www.homepages.ucl.ac.uk/~ucahdva/publicat/vassiliev86.pdf}{English translation}.
+
+\bibitem[WP]{WP}
+P.~Wu and Q.~Peng, \emph{Uniform finite regularity for Ivrii's
+conjecture on bounded Euclidean billiards}, preprint (2026).
+\DOI{10.5281/zenodo.25635871}.
+
+\bibitem[WPM]{Mag}
+P.~Wu and Q.~Peng, \emph{The second Weyl term for magnetic
+billiards with mixed boundary conditions}, preprint (2026).
+\DOI{10.5281/zenodo.25667437}.
+\end{thebibliography}
+\end{document}
