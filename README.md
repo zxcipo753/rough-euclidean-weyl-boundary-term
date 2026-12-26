@@ -1,7 +1,9 @@
 # The boundary term in the sharp Weyl count on rough Euclidean domains
 
 **Peiwei Wu and Qian Peng** · December 27, 2026  
-[Manuscript](main.pdf) · [LaTeX source](main.tex) · [Exact checks](verify.py) · [License](LICENSE)
+Version 1.1.0 · [Concept DOI 10.5281/zenodo.25668766](https://doi.org/10.5281/zenodo.25668766) · [Repository](https://github.com/zxcipo753/rough-euclidean-weyl-boundary-term) · [Citation](CITATION.cff)
+
+[Manuscript](main.pdf) · [LaTeX source](main.tex) · [Lean 4 companion](rough-euclidean-weyl-lean4-l112.tar.xz) · [Exact checks](verify.py) · [Checksums](SHA256SUMS.txt) · [License](LICENSE)
 
 For a bounded Lipschitz domain $\Omega\subset\mathbb R^d$, $d\ge2$, let $N(R)$ count the eigenvalues of the Laplacian at most $R^2$, with multiplicities. Write $c_j=|B^j|/(2\pi)^j$.
 
@@ -31,9 +33,27 @@ The Riesz formula uses [Frank and Larson, Theorem 1.1](https://doi.org/10.1007/s
 - Section 8 treats smooth faces, comparison mirrors, planar convex tables and finite dissections. A physical slit contributes once per occupied side. Smooth faces and the dissection application use [Peng and Wu, Theorem B](https://doi.org/10.5281/zenodo.25514663). The planar and finite-regularity applications use [Wu and Peng, Corollaries 11.1–11.2](https://doi.org/10.5281/zenodo.25635871) under their five formal-optics hypotheses. The focal-pair reduction uses Theorem 11.3 under the formal path theorem.
 - The ordinary two-term law for arbitrary Lipschitz domains and for general $C^{1,\alpha}$ walls with $0<\alpha<1$ remains unresolved here. The lacunary graph in Section 11 obstructs matching by a fixed pair of quadratic beams. It supplies no spectral counterexample.
 
+## Lean 4 companion
+
+Version 1.1.0 adds a partial formalization. The statements and proofs of Theorems 1–5 are unchanged. The companion proves the slit lattice identity in Section 8 and the shift formula in Section 9 for separately integrable terms. In Section 4.3 it recovers the quarter coefficient under the slice representation and Fourier integrability assumptions.
+
+For Section 4.5, the companion proves a finite-dimensional Robin comparison under form and band estimates. The transfer to every positive Riesz order assumes that the normalized count difference is uniformly bounded and converges to zero in $L^1(0,1)$. The estimates on Lipschitz domains, the propagation argument and the full proofs of Theorems 1–5 remain outside Lean.
+
+The archive contains 14 modules with 66 explicitly stated theorems. The recorded Nanoda check covers 50,913 declarations, including dependencies. After extraction, see `LEAN_BUNDLE/SCOPE.md` for the hypotheses of each result and `LEAN_BUNDLE/verification.json` for the recorded checks.
+
 ## Build and check
 
-Run from this directory with Tectonic and Python 3.8 or newer.
+To check the distributed files before rebuilding, run these commands from the package directory. The Python integrity check validates the archived sources, export and recorded results without running Lean.
+
+~~~sh
+shasum -a 256 -c SHA256SUMS.txt
+tar -xJf rough-euclidean-weyl-lean4-l112.tar.xz
+python3 -B LEAN_BUNDLE/verify_bundle.py
+~~~
+
+The archive records the original TeX digest. Use the optional `--inputs` argument to `verify_bundle.py` only with a directory containing `main.tex` and `verify.py` from [the first release](https://github.com/zxcipo753/rough-euclidean-weyl-boundary-term/tree/v1.0.0).
+
+To rebuild the paper and run its finite checks, use Tectonic and Python 3.8 or newer.
 
 ~~~sh
 tectonic main.tex

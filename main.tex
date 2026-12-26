@@ -2436,8 +2436,21 @@ measure arguments are analytic.
 The dynamical and tensor-power theorems enter only the indicated
 applications.
 
+\paragraph{Formalization scope.}
+The Lean~4 companion proves the slit lattice identity in Section~\ref{sec:geometry},
+the shift formula for $H_{R+a}$ with separately integrable terms in
+Section~\ref{sec:resolvent} and, assuming the slice representation of $B$ and
+$\widehat A_*\in L^1(\R)$, the identity $\int_0^\infty B(s)\,ds=c_m/4$.
+For Section~\ref{sec:robin} the companion proves a finite-dimensional analogue of
+\eqref{eq:sandwich} under the form and band estimates and the transfer to
+all positive Riesz orders for nonnegative frequency sequences tending to
+infinity, assuming that the normalized count difference is uniformly bounded
+and tends to zero in $L^1(0,1)$.
+The estimates on Lipschitz domains, the propagation argument and the full
+proofs of Theorems~\ref{thm:collar}--\ref{thm:robin} remain outside the formalization.
+
 \paragraph{Author contributions and use of AI.}
-Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed the manuscript, and take full responsibility for its content. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript preparation and editing.
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed the manuscript, and take full responsibility for its content. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, Lean 4 formalization, and manuscript preparation and editing.
 
 \clearpage
 \phantomsection

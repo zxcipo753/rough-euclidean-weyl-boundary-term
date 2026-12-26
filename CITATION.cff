@@ -1,0 +1,31 @@
+cff-version: "1.2.0"
+message: "Please cite the paper using the preferred citation below."
+title: "The boundary term in the sharp Weyl count on rough Euclidean domains"
+authors:
+  - family-names: Wu
+    given-names: Peiwei
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+  - family-names: Peng
+    given-names: Qian
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+    email: "qianpeng@student.unimelb.edu.au"
+version: "1.1.0"
+date-released: "2026-12-27"
+doi: "10.5281/zenodo.25668766"
+repository-code: "https://github.com/zxcipo753/rough-euclidean-weyl-boundary-term"
+license: CC-BY-4.0
+preferred-citation:
+  type: article
+  status: preprint
+  title: "The boundary term in the sharp Weyl count on rough Euclidean domains"
+  authors:
+    - family-names: Wu
+      given-names: Peiwei
+      orcid: "https://orcid.org/0009-0008-3096-1669"
+    - family-names: Peng
+      given-names: Qian
+      orcid: "https://orcid.org/0009-0009-2486-2485"
+      email: "qianpeng@student.unimelb.edu.au"
+  year: 2026
+  version: "1.1.0"
+  doi: "10.5281/zenodo.25668766"
